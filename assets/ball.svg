@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+<defs><radialGradient id="base" cx="32%" cy="21%" r="78%"><stop stop-color="#ffdc7a"/><stop offset=".4" stop-color="#ee922c"/><stop offset=".72" stop-color="#de631d"/><stop offset="1" stop-color="#9b3513"/></radialGradient>
+<filter id="felt" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" result="t"/><feColorMatrix in="t" type="saturate" values="0" result="b"/><feBlend in="SourceGraphic" in2="b" mode="soft-light" result="x"/><feComposite in="x" in2="SourceGraphic" operator="in"/></filter>
+<clipPath id="clip"><circle cx="90" cy="90" r="84"/></clipPath>
+<path id="line" d="M1 48Q43 51 61 88T76 179 M103 -4Q100 48 125 67T184 67"/></defs>
+<g filter="url(#felt)"><circle cx="90" cy="90" r="84" fill="url(#base)"/><g clip-path="url(#clip)" transform="rotate(14 90 90)"><use href="#line" fill="none" stroke="#a54c1d" opacity=".52" stroke-width="10"/><use href="#line" fill="none" stroke="#fff3ca" stroke-width="7"/></g></g></svg>

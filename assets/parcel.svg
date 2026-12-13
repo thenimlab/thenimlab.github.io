@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+<defs><linearGradient id="l" x2=".5" y2="1"><stop stop-color="#ebc790"/><stop offset="1" stop-color="#d7aa71"/></linearGradient>
+<linearGradient id="r" x2="1" y2=".3"><stop stop-color="#94623d"/><stop offset="1" stop-color="#b98658"/></linearGradient>
+<radialGradient id="s"><stop stop-color="#704d29" stop-opacity=".37"/><stop offset="1" stop-color="#62441a" stop-opacity="0"/></radialGradient>
+<filter id="paper"><feTurbulence baseFrequency=".55" numOctaves="3" type="fractalNoise" result="t"/><feColorMatrix in="t" type="saturate" values="0" result="b"/><feBlend in="SourceGraphic" in2="b" mode="soft-light" result="shade"/><feComposite in="shade" in2="SourceGraphic" operator="in"/></filter></defs>
+<ellipse cx="120" cy="166" rx="112" ry="16" fill="url(#s)"/>
+<g filter="url(#paper)" stroke-width="1.6" stroke-linejoin="round">
+<path d="M32 62L94 32 211 40 156 72Z" fill="#f3d19c" stroke="#916640"/>
+<path d="M32 62L156 72 154 169 30 155Z" fill="url(#l)" stroke="#956c43"/>
+<path d="M156 72L211 40 208 132 154 169Z" fill="url(#r)" stroke="#805635"/>
+<path d="M82 66L142 35 163 37 105 68 104 92 99 90 96 92 91 89 86 90 82 87Z" fill="#fbe6bd"/>
+<path d="M54 93L138 100 137 139 53 131Z" fill="#fff8de" stroke="#c6a677"/>
+<path d="M48 140v8m4-8v8m6-7v8m3-8v8m6-7v8m5-8v8m4-8v8" stroke="#63432d" stroke-width="2.4"/>
+<circle cx="183" cy="134" r="33" stroke="#f7f9eb" stroke-width="5" fill="#3e7763"/>
+<path d="M168 134L179 144 198 122" stroke="#fff8df" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g stroke="#395844" stroke-width="2.8" stroke-linecap="round">
+<path d="M24 44L10 38M35 35L28 20M50 27L48 16M200 22L208 11M215 30L228 23"/>
+<path d="M75 105q-12-5-12 2c0 5 13 6 12 11 0 4-6 5-12 2M69 101v23m14-15 5-4v18m11-16q-5 0-5 9t5 9q5 0 5-9t-5-9m16 2q-5 0-5 9t5 9q5 0 5-9t-5-9"/></g>
+</svg>
