@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 提示詞庫｜影片分析與條件測試｜Nim 實驗室</title>
+<meta name="description" content="複製提示詞，逐格核對影片聲畫、換算時間差，或測試網店的免運條件。每段指令都附上所需材料。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://thenimlab.github.io/prompts/">
+<meta property="og:site_name" content="Nim 實驗室">
+<meta property="og:locale" content="zh_HK">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 提示詞庫｜影片分析與條件測試｜Nim 實驗室">
+<meta property="og:description" content="複製提示詞，逐格核對影片聲畫、換算時間差，或測試網店的免運條件。每段指令都附上所需材料。">
+<meta property="og:url" content="https://thenimlab.github.io/prompts/">
+<meta property="og:image" content="https://thenimlab.github.io/assets/desk.png">
+<meta property="og:image:alt" content="Nim 實驗室的實驗桌">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://thenimlab.github.io/prompts/#webpage","url":"https://thenimlab.github.io/prompts/","name":"AI 提示詞庫｜影片分析與條件測試","description":"複製提示詞，逐格核對影片聲畫、換算時間差，或測試網店的免運條件。每段指令都附上所需材料。","inLanguage":"zh-Hant-HK","isPartOf":{"@id":"https://thenimlab.github.io/#website"},"publisher":{"@id":"https://thenimlab.github.io/#organization"},"image":"https://thenimlab.github.io/assets/desk.png","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nim 實驗室","item":"https://thenimlab.github.io/"},{"@type":"ListItem","position":2,"name":"AI 提示詞庫｜影片分析與條件測試","item":"https://thenimlab.github.io/prompts/"}]}}]}</script>
+<meta name="theme-color" content="#f9f7ee">
+<link rel="icon" href="../assets/nim.jpg">
+<link rel="preload" as="font" type="font/woff" href="../assets/fonts/nim-zh.woff" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<script src="../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至內容</a>
+<header class="mast">
+<div class="wrap mast-inner">
+<a class="brand" href="../"><img alt="" src="../assets/nim.jpg" width="45" height="45"><b>Nim 實驗室</b></a>
+<nav id="nav" aria-label="主要導覽"><a href="../">首頁</a><a href="../videos/">影片庫</a><a href="../labs/">隨片實驗</a><a aria-current="page" href="../prompts/">提示詞庫</a><a href="../resources/">資源下載</a><a href="../about/">關於 Nim</a></nav>
+<a class="youtube" href="https://www.youtube.com/@thenimlab-h5k" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 28 20" width="21" height="16" aria-hidden="true"><rect x="0" y="0" rx="5.5" width="28" height="20" fill="#ce372a"/><path d="M11 5L19.5 10 11 15Z" fill="white"/></svg>YouTube<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg></a>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="開啟選單"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path stroke="currentColor" d="M3 5h18M3 12h18M3 19h18" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div></header>
+<main id="main" tabindex="-1"><div class="wrap inner"><a class="back" href="../"><svg width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></svg>首頁</a><h1>提示詞庫</h1><p class="desc">按題目展開完整指令。複製後，連同對應材料交給工具，再回到實驗核對結果。</p>
+<div class="filter"><label class="search"><svg width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input id="search" type="search" aria-label="搜尋提示詞" placeholder="搜尋落球、格號、免運…"></label><div class="buttons" id="chips"><button data-ep="all" aria-pressed="true">全部</button><button data-ep="astra" aria-pressed="false">聲畫同步</button><button data-ep="shipping" aria-pressed="false">免運門檻</button></div></div>
+<p class="count" id="found" aria-live="polite">共 3 段提示詞</p>
+<div id="results"><div class="prompt" data-ep="shipping"><details><summary><span class="cat">免運門檻</span><strong>比較免運條件</strong></summary><div class="promptbody"><p>只需要這段文字，不必建立訂單。</p><pre>店主承諾「滿 100 元免運費」。只考慮訂單金額。
+舊版免運條件為金額 &gt;= 100，新版為金額 &gt; 100。
+逐筆檢查 99、100、101 元，先根據店舖承諾寫出預期結果，再獨立代入舊版和新版。
+用表格列出金額、預期、舊版、新版及新版是否符合承諾。
+指出能區分兩個條件的最少測試案例，說明原因，並建議最小修改。
+只推算條件，不要建立訂單。把推算和實際操作過的測試分開標示。</pre></div></details><button type="button" class="copy" data-copy="astra-0" aria-label="複製提示詞，比較免運條件"><svg width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM5 16H3V3h12v2"/></svg><span>複製</span></button></div><div class="prompt" data-ep="astra"><details><summary><span class="cat">聲畫同步</span><strong>核對模擬事件</strong></summary><div class="promptbody"><p>一併提供 <a href="../resources/astra/events.csv" download>events.csv</a>。</p><pre>逐行查看每秒格數、球首次觸地及撞擊聲開始的格號。
+每行先計算聲音格號減去畫面格號，再換算為秒。
+列出兩個原始格號、相差格數、秒數和聲音先後次序。
+缺資料時標示「無法確定」，並指出欠缺哪一項。不要把空白當作零。</pre></div></details><button type="button" class="copy" data-copy="astra-1" aria-label="複製提示詞，核對模擬事件"><svg width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM5 16H3V3h12v2"/></svg><span>複製</span></button></div><div class="prompt" data-ep="astra"><details><summary><span class="cat">聲畫同步</span><strong>檢查自己的落球影片</strong></summary><div class="promptbody"><p>請使用有兩次落地的片段，並確認你可以分享畫面及聲音。</p><pre>只檢查第二次落地。請分別記錄球首次碰到地面和撞擊聲開始的時間，說明各自的判斷依據。
+先確認能否同時讀取影片畫面和音軌。若資料齊全，再比較哪個較早，估計誤差，並說明把握程度。
+看不清、聽不清或只讀到字幕，請說明欠缺甚麼證據。不要推測精確格號。</pre></div></details><button type="button" class="copy" data-copy="astra-2" aria-label="複製提示詞，檢查自己的落球影片"><svg width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM5 16H3V3h12v2"/></svg><span>複製</span></button></div></div>
+<div class="footnote"><svg width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></svg>需要練習表？<a href="../resources/">下載練習材料</a></div></div></main>
+<footer><div class="wrap end"><a href="../" class="wordmark">Nim 實驗室</a><span>© 2026 Nim Lab</span>
+<div class="networks" aria-label="Nim 實驗室社交平台">
+<a href="https://www.youtube.com/@thenimlab-h5k" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.facebook.com/profile.php?id=61594374443952" target="_blank" rel="noopener noreferrer">Facebook</a>
+<a href="https://www.instagram.com/thenimlab/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a href="https://www.threads.com/@thenimlab" target="_blank" rel="noopener noreferrer">Threads</a>
+</div>
+<a href="https://github.com/thenimlab/thenimlab.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+</div></footer>
+<div id="notice" role="status" aria-live="polite"></div>
+</body></html>

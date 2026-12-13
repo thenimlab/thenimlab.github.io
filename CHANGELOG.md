@@ -1,10 +1,15 @@
 # 更新紀錄
 
+## 2026 年 12 月 13 日 · 影片與實驗專頁
+
+- 每集影片、練習和題目可直接分享獨立網址，原有連結仍可使用。
+- 部分集數加入延伸練習。Astra 實驗的材料說明已移到本集專頁。
+
 ## 2026 年 12 月 13 日 · 頻道網站
 
 - 首頁加入近期精選、主題分類和四個社交平台入口。
-- [影片庫](https://thenimlab.github.io/#videos) 支援關鍵字搜尋和主題篩選，每集均有獨立網址。
-- [Astra 本集專頁](https://thenimlab.github.io/#astra-guide) 集中正片、實驗、提示詞與教材。原有實驗及下載連結繼續有效。
+- [影片庫](https://thenimlab.github.io/videos/) 支援關鍵字搜尋和主題篩選，每集均有獨立網址。
+- [Astra 本集專頁](https://thenimlab.github.io/videos/oUSKWAYbEf4/) 集中正片、實驗、提示詞與教材。原有實驗及下載連結繼續有效。
 
 ## 2026 年 12 月 13 日 · GPT-6.3 Astra v01
 

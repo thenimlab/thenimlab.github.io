@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>免運門檻實驗｜滿 100 元還要付運費？｜Nim 實驗室</title>
+<meta name="description" content="用 99、100、101 元三張模擬訂單驗收網店，直接比較「大於」及「大於或等於」在免運門檻上的差別。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://thenimlab.github.io/labs/shipping/">
+<meta property="og:site_name" content="Nim 實驗室">
+<meta property="og:locale" content="zh_HK">
+<meta property="og:type" content="website">
+<meta property="og:title" content="免運門檻實驗｜滿 100 元還要付運費？｜Nim 實驗室">
+<meta property="og:description" content="用 99、100、101 元三張模擬訂單驗收網店，直接比較「大於」及「大於或等於」在免運門檻上的差別。">
+<meta property="og:url" content="https://thenimlab.github.io/labs/shipping/">
+<meta property="og:image" content="https://thenimlab.github.io/assets/desk.png">
+<meta property="og:image:alt" content="Nim 實驗室的實驗桌">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://thenimlab.github.io/labs/shipping/#webpage","url":"https://thenimlab.github.io/labs/shipping/","name":"免運門檻實驗｜滿 100 元還要付運費？","description":"用 99、100、101 元三張模擬訂單驗收網店，直接比較「大於」及「大於或等於」在免運門檻上的差別。","inLanguage":"zh-Hant-HK","isPartOf":{"@id":"https://thenimlab.github.io/#website"},"publisher":{"@id":"https://thenimlab.github.io/#organization"},"image":"https://thenimlab.github.io/assets/desk.png","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nim 實驗室","item":"https://thenimlab.github.io/"},{"@type":"ListItem","position":2,"name":"隨片實驗","item":"https://thenimlab.github.io/labs/"},{"@type":"ListItem","position":3,"name":"免運門檻實驗｜滿 100 元還要付運費？","item":"https://thenimlab.github.io/labs/shipping/"}]}}]}</script>
+<meta name="theme-color" content="#f9f7ee">
+<link rel="icon" href="../../assets/nim.jpg">
+<link rel="preload" as="font" type="font/woff" href="../../assets/fonts/nim-zh.woff" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至內容</a>
+<header class="mast">
+<div class="wrap mast-inner">
+<a class="brand" href="../../"><img alt="" src="../../assets/nim.jpg" width="45" height="45"><b>Nim 實驗室</b></a>
+<nav id="nav" aria-label="主要導覽"><a href="../../">首頁</a><a href="../../videos/">影片庫</a><a aria-current="page" href="../../labs/">隨片實驗</a><a href="../../prompts/">提示詞庫</a><a href="../../resources/">資源下載</a><a href="../../about/">關於 Nim</a></nav>
+<a class="youtube" href="https://www.youtube.com/@thenimlab-h5k" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 28 20" width="21" height="16" aria-hidden="true"><rect x="0" y="0" rx="5.5" width="28" height="20" fill="#ce372a"/><path d="M11 5L19.5 10 11 15Z" fill="white"/></svg>YouTube<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg></a>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="開啟選單"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path stroke="currentColor" d="M3 5h18M3 12h18M3 19h18" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div></header>
+<main id="main" tabindex="-1"><div class="wrap inner green">
+<a class="back" href="../../videos/oUSKWAYbEf4/"><svg width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></svg>Astra 正片與實驗</a><div class="chapter"><div class="product">GPT-6.3 Astra</div><h1>滿 100 元，還要付運費？</h1><p class="desc">店主承諾「滿 100 元免運費」。網站更新時少了一條等號。試三筆訂單，找出哪一筆會被多收運費。</p></div>
+<noscript><p>請啟用 JavaScript 操作實驗，或下載練習包自行核對。</p></noscript><section class="module"><h2>試試這筆訂單</h2><p class="muted">這裏只計算運費規則，不會送出訂單。</p>
+<div class="buttons" id="amounts"><button data-money="99">99 元</button><button data-money="100">100 元</button><button data-money="101">101 元</button><label>自訂金額 <input id="amount" type="number" step="0.01" min="0" max="9999999" value="99" inputmode="decimal"></label></div>
+<div class="pair compare"><div>舊版　金額 ≥ 100<b id="prior"></b></div><div>新版　金額 &gt; 100<b id="after"></b></div></div><p id="reason" role="status"></p><a class="line" href="https://www.youtube.com/watch?v=oUSKWAYbEf4&amp;t=369s" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8Z"/></svg>06:09　回看免運驗算<svg width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></section>
+<section class="practice"><h2>把規則交給 AI，怎樣核對？</h2><p>先按店主的承諾填寫預期結果，再讓 AI 檢查兩個版本。把訂單金額改為 99.99 元和 100.01 元，看看兩條規則是否有分別。</p><div class="prompt" data-ep="shipping"><details><summary><span class="cat">免運門檻</span><strong>比較免運條件</strong></summary><div class="promptbody"><p>只需要這段文字，不必建立訂單。</p><pre>店主承諾「滿 100 元免運費」。只考慮訂單金額。
+舊版免運條件為金額 &gt;= 100，新版為金額 &gt; 100。
+逐筆檢查 99、100、101 元，先根據店舖承諾寫出預期結果，再獨立代入舊版和新版。
+用表格列出金額、預期、舊版、新版及新版是否符合承諾。
+指出能區分兩個條件的最少測試案例，說明原因，並建議最小修改。
+只推算條件，不要建立訂單。把推算和實際操作過的測試分開標示。</pre></div></details><button type="button" class="copy" data-copy="astra-0" aria-label="複製提示詞，比較免運條件"><svg width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM5 16H3V3h12v2"/></svg><span>複製</span></button></div><div class="actions"><a download class="btn" href="../../resources/astra/astra-practice.zip"><svg width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></svg>下載練習包</a><a class="line" href="../../resources/">逐份取用材料 <svg width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+<div class="next"><span>另一個實驗</span><a href="../../labs/astra/">球落地的聲音，慢了多少？ <svg width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></section></div></main>
+<footer><div class="wrap end"><a href="../../" class="wordmark">Nim 實驗室</a><span>© 2026 Nim Lab</span>
+<div class="networks" aria-label="Nim 實驗室社交平台">
+<a href="https://www.youtube.com/@thenimlab-h5k" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.facebook.com/profile.php?id=61594374443952" target="_blank" rel="noopener noreferrer">Facebook</a>
+<a href="https://www.instagram.com/thenimlab/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a href="https://www.threads.com/@thenimlab" target="_blank" rel="noopener noreferrer">Threads</a>
+</div>
+<a href="https://github.com/thenimlab/thenimlab.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+</div></footer>
+<div id="notice" role="status" aria-live="polite"></div>
+</body></html>

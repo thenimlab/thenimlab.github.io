@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聲畫同步實驗｜落球聲慢了多少格？｜Nim 實驗室</title>
+<meta name="description" content="跟着 GPT-6.3 Astra 影片做聽力測試。比較觸地畫面和撞擊聲，學習將每秒格數和時間差換算成畫格。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://thenimlab.github.io/labs/astra/">
+<meta property="og:site_name" content="Nim 實驗室">
+<meta property="og:locale" content="zh_HK">
+<meta property="og:type" content="website">
+<meta property="og:title" content="聲畫同步實驗｜落球聲慢了多少格？｜Nim 實驗室">
+<meta property="og:description" content="跟着 GPT-6.3 Astra 影片做聽力測試。比較觸地畫面和撞擊聲，學習將每秒格數和時間差換算成畫格。">
+<meta property="og:url" content="https://thenimlab.github.io/labs/astra/">
+<meta property="og:image" content="https://thenimlab.github.io/assets/desk.png">
+<meta property="og:image:alt" content="Nim 實驗室的實驗桌">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://thenimlab.github.io/labs/astra/#webpage","url":"https://thenimlab.github.io/labs/astra/","name":"聲畫同步實驗｜落球聲慢了多少格？","description":"跟着 GPT-6.3 Astra 影片做聽力測試。比較觸地畫面和撞擊聲，學習將每秒格數和時間差換算成畫格。","inLanguage":"zh-Hant-HK","isPartOf":{"@id":"https://thenimlab.github.io/#website"},"publisher":{"@id":"https://thenimlab.github.io/#organization"},"image":"https://thenimlab.github.io/assets/desk.png","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nim 實驗室","item":"https://thenimlab.github.io/"},{"@type":"ListItem","position":2,"name":"隨片實驗","item":"https://thenimlab.github.io/labs/"},{"@type":"ListItem","position":3,"name":"聲畫同步實驗｜落球聲慢了多少格？","item":"https://thenimlab.github.io/labs/astra/"}]}}]}</script>
+<meta name="theme-color" content="#f9f7ee">
+<link rel="icon" href="../../assets/nim.jpg">
+<link rel="preload" as="font" type="font/woff" href="../../assets/fonts/nim-zh.woff" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至內容</a>
+<header class="mast">
+<div class="wrap mast-inner">
+<a class="brand" href="../../"><img alt="" src="../../assets/nim.jpg" width="45" height="45"><b>Nim 實驗室</b></a>
+<nav id="nav" aria-label="主要導覽"><a href="../../">首頁</a><a href="../../videos/">影片庫</a><a aria-current="page" href="../../labs/">隨片實驗</a><a href="../../prompts/">提示詞庫</a><a href="../../resources/">資源下載</a><a href="../../about/">關於 Nim</a></nav>
+<a class="youtube" href="https://www.youtube.com/@thenimlab-h5k" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 28 20" width="21" height="16" aria-hidden="true"><rect x="0" y="0" rx="5.5" width="28" height="20" fill="#ce372a"/><path d="M11 5L19.5 10 11 15Z" fill="white"/></svg>YouTube<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg></a>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="開啟選單"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path stroke="currentColor" d="M3 5h18M3 12h18M3 19h18" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div></header>
+<main id="main" tabindex="-1"><div class="wrap inner">
+<a class="back" href="../../videos/oUSKWAYbEf4/"><svg width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></svg>Astra 正片與實驗</a><div class="chapter"><div class="product">GPT-6.3 Astra</div><h1>球落地的聲音，慢了多少？</h1><p class="desc">先打開裝置的聲音，播放 A、B 兩次落球。留意球碰到地面的一刻，哪次的聲音比較遲？</p></div>
+<noscript><p>請啟用 JavaScript 操作實驗，或下載練習包自行核對。</p></noscript><section class="module"><div class="screen"><span id="round" aria-live="polite">準備播放</span><div class="court"></div><div class="ball-shadow"></div><img src="../../assets/ball.svg" id="bounce" alt="落球示意"><div class="wave"></div></div>
+<div class="actions"><button class="btn" id="listen"><svg width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8Z"/></svg>播放兩次落球</button><a class="line" href="https://www.youtube.com/watch?v=oUSKWAYbEf4&amp;t=0s" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8Z"/></svg>觀看正片<svg width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div><p class="muted" id="soundnote">裝置的音訊延遲可能影響聽感。</p>
+<h3>哪一次的聲音慢了？</h3><div id="pick" class="buttons"><button data-guess="A">A　第一遍</button><button data-guess="B">B　第二遍</button><button data-guess="?">直接看對照</button></div>
+<div class="answer" id="heard" hidden role="status"><h3 id="feedback"></h3><p>第一遍的聲音與落地同步。第二遍延後 <strong>0.4 秒</strong>。影片每秒有 60 格，所以相差 0.4 × 60 = 24 格。只看到「球落地」字幕，無法判斷聲音何時出現。</p><div class="diagram"><b>畫面</b><div><i></i></div><b>聲音</b><div><i></i><span>晚了 24 格</span></div></div>
+<p>這是預先設定的對照。要檢查 AI 有沒有答對，請它列出觸地及聲音各自出現的時間，然後回到原始時間軸核對。</p><a class="line" href="https://www.youtube.com/watch?v=oUSKWAYbEf4&amp;t=230s" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8Z"/></svg>03:50　怎樣問才方便查證？<svg width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div></section>
+<section class="practice"><h2>用自己的影片或練習表驗證</h2><p>手上有落球片段，可以用第一段提示詞。也可以<a href="../../resources/astra/events.csv" download>下載模擬記錄</a>，用第二段提示詞核對時間差。表內的格號只供練習，與正片時間碼不同。</p>
+<div class="prompt" data-ep="astra"><details><summary><span class="cat">聲畫同步</span><strong>檢查自己的落球影片</strong></summary><div class="promptbody"><p>請使用有兩次落地的片段，並確認你可以分享畫面及聲音。</p><pre>只檢查第二次落地。請分別記錄球首次碰到地面和撞擊聲開始的時間，說明各自的判斷依據。
+先確認能否同時讀取影片畫面和音軌。若資料齊全，再比較哪個較早，估計誤差，並說明把握程度。
+看不清、聽不清或只讀到字幕，請說明欠缺甚麼證據。不要推測精確格號。</pre></div></details><button type="button" class="copy" data-copy="astra-2" aria-label="複製提示詞，檢查自己的落球影片"><svg width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM5 16H3V3h12v2"/></svg><span>複製</span></button></div><div class="prompt" data-ep="astra"><details><summary><span class="cat">聲畫同步</span><strong>核對模擬事件</strong></summary><div class="promptbody"><p>一併提供 <a href="../../resources/astra/events.csv" download>events.csv</a>。</p><pre>逐行查看每秒格數、球首次觸地及撞擊聲開始的格號。
+每行先計算聲音格號減去畫面格號，再換算為秒。
+列出兩個原始格號、相差格數、秒數和聲音先後次序。
+缺資料時標示「無法確定」，並指出欠缺哪一項。不要把空白當作零。</pre></div></details><button type="button" class="copy" data-copy="astra-1" aria-label="複製提示詞，核對模擬事件"><svg width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM5 16H3V3h12v2"/></svg><span>複製</span></button></div><div class="actions"><a download class="btn" href="../../resources/astra/astra-practice.zip"><svg width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></svg>下載練習包</a><a class="line" href="../../resources/">逐份取用材料 <svg width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+<div class="next"><span>另一個實驗</span><a href="../../labs/shipping/">滿 100 元，還要付運費？ <svg width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></section></div></main>
+<footer><div class="wrap end"><a href="../../" class="wordmark">Nim 實驗室</a><span>© 2026 Nim Lab</span>
+<div class="networks" aria-label="Nim 實驗室社交平台">
+<a href="https://www.youtube.com/@thenimlab-h5k" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.facebook.com/profile.php?id=61594374443952" target="_blank" rel="noopener noreferrer">Facebook</a>
+<a href="https://www.instagram.com/thenimlab/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a href="https://www.threads.com/@thenimlab" target="_blank" rel="noopener noreferrer">Threads</a>
+</div>
+<a href="https://github.com/thenimlab/thenimlab.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+</div></footer>
+<div id="notice" role="status" aria-live="polite"></div>
+</body></html>
