@@ -26,15 +26,145 @@ const object=ep=>ep==='astra'?'<div class="art tennis"><img src="assets/sound.sv
 const episodeCards = () => `<div class="pair labs">
 <a class="cover astra" href="#astra"><div class="covertext"><div class="product">GPT-6.3 Astra　·　聲畫同步</div><h3>球落地的聲音，<br>慢了多少？</h3><span class="go">開始實驗 ${icon('arrow',19)}</span></div>${object('astra')}</a>
 <a class="cover parcel" href="#shipping"><div class="covertext"><div class="product">GPT-6.3 Astra　·　免運門檻</div><h3>滿 100 元，<br>還要付運費？</h3><span class="go">開始實驗 ${icon('arrow',19)}</span></div>${object('shipping')}</a></div>`;
+const videos = window.NIM_EPISODES || [];
+const topics = [...new Set(videos.map(v => v.topic))];
+const archiveLink = topic => '#videos?topic=' + encodeURIComponent(topic);
+const guides = {oUSKWAYbEf4:'astra-guide'};
+const videoLink = video => '#' + (guides[video.id] || 'video/' + video.id);
+const onYoutube = video => 'https://www.youtube.com/watch?v=' + video.id;
+const gitLink = 'https://github.com/thenimlab/thenimlab.github.io';
+const networks = () => $('footer .networks').outerHTML;
+const thumbnail = (video, lazy=true) => `<span class="thumbnail">
+  <img src="${html(video.image)}" alt="" width="640" height="360" ${lazy?'loading="lazy"':''}>
+  </span>`;
+const dateLabel = video => video.date
+  ? `<time datetime="${video.date}">${video.date.replaceAll('-', '.')}</time>`
+  : '';
+
+function videoCards(list){
+  return `<div class="video-grid">${list.map(v => `<article class="video-card">
+    <a href="${videoLink(v)}">
+      ${thumbnail(v)}
+      <div class="metadata"><span>${html(v.topic)}</span>${dateLabel(v)}${guides[v.id]?`<b>${icon('flask',14)} 附實驗</b>`:''}</div>
+      <h3>${html(v.title)}</h3>
+    </a>
+  </article>`).join('')}</div>`;
+}
+
 const hero=()=>`<div class="hero">
-<div class="intro"><h1>AI 說得對嗎？<br><em>動手試一次<svg viewBox="0 0 360 22" preserveAspectRatio="none" aria-hidden="true"><path d="M3 16 Q117 -1 350 8 Q358 10 352 12 Q160 8 6 20Z" fill="#dfa14c"/><path d="M42 18 Q210 8 333 16" fill="none" stroke="#c58229" stroke-width="2.5" stroke-linecap="round"/></svg></em>。</h1>
-<p>跟 Nim 一起重做影片中的實驗，<br>把 AI 的答案，放回原始資料裏核對。</p>
-<div class="actions"><a class="btn" href="#labs">${icon('flask')}探索實驗</a><a href="#prompts" class="plain">瀏覽提示詞 ${icon('arrow',21)}</a></div></div>
-<div class="hero-art"><img src="assets/desk.png" width="1536" height="1024" alt="戴圓眼鏡的 Nim 在書桌上觀察網球，手邊是電腦與聲波筆記。"></div></div>`;
-function home(){return `<div class="wrap home">${hero()}<section id="labs" class="experiments">
-<div class="heading">${title('隨片實驗')}<a class="line" href="#resources">${icon('download',18)}下載練習包</a></div>${episodeCards()}</section>
-<section class="more"><div class="heading">${title('常用提示詞')}<a class="line" href="#prompts">查看全部 ${icon('arrow',18)}</a></div>
-${promptCard('astra',2)}${promptCard('astra',0)}</section></div>`}
+  <div class="intro">
+    <div class="byline">NIM LAB <i></i> 廣東話 AI 頻道</div>
+    <h1>AI 能做到嗎？<br><em>動手試一次<svg viewBox="0 0 360 22" preserveAspectRatio="none" aria-hidden="true"><path d="M3 16 Q117 -1 350 8 Q358 10 352 12 Q160 8 6 20Z" fill="#dfa14c"/><path d="M42 18 Q210 8 333 16" fill="none" stroke="#c58229" stroke-width="2.5" stroke-linecap="round"/></svg></em>。</h1>
+    <p>從修圖、製作影片到處理日常工作，<br>跟 Nim 一起試用 AI 工具，學會核對結果。</p>
+    <div class="actions"><a class="btn" href="#videos">${icon('film')}瀏覽影片庫</a><a href="#labs" class="plain">隨片實驗 ${icon('arrow',21)}</a></div>
+  </div>
+  <div class="hero-art"><img src="assets/desk.png" width="1536" height="1024" fetchpriority="high" alt="戴圓眼鏡的 Nim 在書桌上觀察網球，手邊是電腦與聲波筆記。"></div>
+</div>`;
+
+function home(){
+  return `<div class="wrap home">${hero()}
+    <section class="recent">
+      <div class="heading">${title('近期精選')}<a class="line" href="#videos">全部 ${videos.length} 部影片 ${icon('arrow',18)}</a></div>
+      ${videos.length ? videoCards(videos.slice(0,3)) : archiveFallback()}
+    </section>
+    <section class="shelf">
+      ${title('按主題探索')}
+      <div class="topics">${topics.map(topic=>`<a href="${archiveLink(topic)}">
+       <span>${html(topic)}</span><small>${videos.filter(v=>v.topic===topic).length} 部</small> ${icon('arrow',18)}
+      </a>`).join('')}</div>
+    </section>
+    <section class="shelf">
+      <div class="heading">${title('隨片實驗')}<a href="#astra-guide" class="line">Astra 本集資源 ${icon('arrow',18)}</a></div>
+      ${episodeCards()}
+    </section>
+  </div>`;
+}
+
+function archiveFallback(){
+  return `<p>影片庫暫時未能載入，請重新整理，或直接<a href="${channel}/videos" target="_blank" rel="noopener noreferrer">前往 YouTube</a> 觀看。</p>`;
+}
+
+function archive(){
+  return `<div class="wrap inner library">
+    ${back()}<div class="archive-head"><h1>影片庫</h1>
+    <label class="search">${icon('search',20)}<input id="video-search" type="search" aria-label="搜尋影片" placeholder="搜尋工具、主題或關鍵字"></label></div>
+    <div id="topics" class="buttons"><button data-topic="">全部</button>
+    ${topics.map(t => `<button data-topic="${html(t)}">${html(t)}</button>`).join('')}</div>
+    <p class="count" id="match-count" aria-live="polite"></p>
+    <div id="video-results"></div>
+    <button class="line" hidden id="clear-filter">${icon('again',17)}清除篩選</button>
+  </div>`;
+}
+
+function setupArchive(params){
+  const input=$('#video-search');
+  input.value=params.get('q') || '';
+  let topic=topics.includes(params.get('topic')) ? params.get('topic') : '';
+  const fold=s=>s.normalize('NFKC').toLowerCase().replace(/[\s.-]+/g,'');
+  function update(save){
+    const term=fold(input.value);
+    const list=videos.filter(v=>(!topic || v.topic===topic) &&
+      fold([v.title,v.summary,v.topic].join(' ')).includes(term));
+    for(const b of $$('#topics button'))b.setAttribute('aria-pressed',String(b.dataset.topic===topic));
+    $('#match-count').textContent=list.length?'共 '+list.length+' 部影片':'找不到符合的影片。請更改關鍵字或主題。';
+    $('#video-results').innerHTML=videos.length ? videoCards(list) : archiveFallback();
+    $('#clear-filter').hidden=!!list.length;
+    if(save){
+      const query=new URLSearchParams();
+      if(topic)query.set('topic',topic);
+      if(input.value.trim())query.set('q',input.value.trim());
+      history.replaceState(null,'','#videos'+(query.toString()?'?'+query:''));
+    }
+  }
+  input.oninput=()=>update(true);
+  choose('#topics',data=>{topic=data.topic;update(true)});
+  $('#clear-filter').onclick=()=>{topic='';input.value='';update(true);input.focus()};
+  update(false);
+}
+
+function labs(){
+  return `<div class="wrap inner library">
+    ${pageHead('隨片實驗','一個問題，兩次對照。先聽一聽、算一算，再看看自己的判斷和 AI 的答案是否一致。')}
+    ${episodeCards()}
+    <div class="actions"><a class="line" href="#astra-guide">GPT-6.3 Astra 正片與練習 ${icon('arrow',17)}</a><a class="line" href="#prompts">提示詞庫 ${icon('arrow',17)}</a></div>
+  </div>`;
+}
+
+function astraGuide(){
+  return `<section class="shelf">
+    <div class="heading">${title('兩個隨片實驗')}<a class="line" href="#resources">逐份下載 ${icon('download',17)}</a></div>
+    ${episodeCards()}
+  </section>
+  <section class="shelf">
+    ${title('本集提示詞')}
+    <p class="guide-note">展開指令查看所需材料，或直接複製到你慣用的 AI 工具。</p>
+    ${[2,1,0].map(i=>promptCard('astra',i)).join('')}
+    <div class="actions">${zip('astra','下載練習包 ZIP')}<a class="line" href="${gitLink}/tree/main/resources/astra" target="_blank" rel="noopener noreferrer">${icon('git',17)}在 GitHub 閱讀教材 ${icon('up',14)}</a></div>
+    <p class="guide-note">練習包包括三份 CSV、提示詞、說明及參考答案。網頁使用合成聲音和模擬數據，不會送出訂單。</p>
+  </section>`;
+}
+
+function detail(v){
+  const hasGuide=guides[v.id]==='astra-guide';
+  const others=videos.filter(other=>other.id!==v.id);
+  const related=others.filter(other=>other.topic===v.topic).concat(others.filter(other=>other.topic!==v.topic)).slice(0,3);
+  return `<div class="wrap inner library">
+    ${back('videos','影片庫')}
+    <div class="episode">
+      <a class="screen-link" href="${onYoutube(v)}" target="_blank" rel="noopener noreferrer" aria-label="在 YouTube 觀看本集正片">${thumbnail(v,false)}<span class="play">${icon('play',24)}</span></a>
+      <div><div class="metadata"><a href="${archiveLink(v.topic)}">${html(v.topic)}</a>${dateLabel(v)}</div>
+      <h1>${html(v.title)}</h1><p>${html(v.summary)}</p>
+      <div class="actions">
+        <a class="btn" href="${onYoutube(v)}" target="_blank" rel="noopener noreferrer">${icon('play',17)}觀看正片</a>
+        ${hasGuide?`<a class="line" href="${zipPath('astra')}" download>${icon('download',18)}下載練習包</a>
+        <a class="line" href="${gitLink}/tree/main/resources/astra" target="_blank" rel="noopener noreferrer">GitHub 教材 ${icon('up',14)}</a>`:
+        `<a class="line" href="${archiveLink(v.topic)}">同類影片 ${icon('arrow',17)}</a>`}
+      </div></div>
+    </div>
+    ${hasGuide?astraGuide():''}
+    ${related.length?`<section class="shelf"><div class="heading">${title('接着看')}<a href="#videos" class="line">全部影片 ${icon('arrow',17)}</a></div>${videoCards(related)}</section>`:''}
+  </div>`;
+}
 function promptCard(ep,i){
 const p=materials.astra[i],name=p.title;
 const hint=['只需要這段文字，不必建立訂單。','一併提供 <a href="resources/astra/events.csv" download>events.csv</a>。','請使用有兩次落地的片段，並確認你可以分享畫面及聲音。'][i];
@@ -45,15 +175,17 @@ function prompts(){return `<div class="wrap inner">${pageHead('提示詞庫','�
 <p class="count" id="found" aria-live="polite">共 3 段提示詞</p>
 <div id="results">${Object.keys(names).map(ep=>materials[ep].map((_,i)=>promptCard(ep,i)).join('')).join('')}</div>
 <div class="footnote">${icon('download')}需要原始資料？<a href="#resources">前往資源下載</a></div></div>`}
-function resources(){return `<div class="wrap inner">${pageHead('資源下載','想用自己的 AI 或試算表重做實驗？這裏可以直接下載本集全部練習材料，毋須登入。')}
+function resources(){return `<div class="wrap inner">${pageHead('資源下載','想用自己的 AI 或試算表重做實驗？這裏可以直接下載隨片練習材料，毋須登入。')}
 <section class="module resource"><div class="resintro"><div><div class="product">GPT-6.3 Astra</div><h2>聲畫同步與免運門檻</h2><p>練習包有四段模擬落球記錄和三筆訂單。先試着算出時間差，找出被多收運費的訂單，再用提示詞和參考答案核對。</p></div>${object('astra')}</div>
-<div class="actions">${zip('astra','下載練習包 ZIP')}<span class="muted">v01　·　4.5 KB</span>${watch(0,'觀看正片')}</div>
+<div class="actions">${zip('astra','下載練習包 ZIP')}<span class="muted">v01　·　4.5 KB</span><a class="line" href="#astra-guide">本集正片與實驗 ${icon('arrow',16)}</a></div>
 <details class="files" open><summary>逐份取用材料與解答</summary>
 ${[['events.csv','四段模擬事件'],['sync.csv','聲畫換算表'],['shipping.csv','免運測試表'],['prompts.md','三段提示詞'],['answers.md','參考答案及解說'],['README.md','練習說明']].map(([file,label])=>`<a href="resources/astra/${file}" download>${icon('download',17)}${label} <small>${file.split('.').pop().toUpperCase()}</small></a>`).join('')}</details></section>
 <section class="module"><h2>${icon('git')} 公開資源庫</h2><p>2026 年 12 月 13 日　·　Astra 練習包 v01。可以在 GitHub 直接閱讀教材、查看更新紀錄，亦可在網頁複製提示詞。</p><div class="actions"><a class="line" href="https://github.com/thenimlab/thenimlab.github.io" target="_blank" rel="noopener noreferrer">前往 GitHub 資源庫 ${icon('up',16)}</a><a class="line" href="#prompts">查看提示詞 ${icon('arrow',17)}</a></div></section></div>`}
-function about(){return `<div class="wrap inner">${back()}<div class="bio"><div><h1>關於 Nim 實驗室</h1><p>網球落地，聲音能差多少？店主說滿一百元免運費，哪一張訂單最能測出網站有沒有算錯？</p><p>我們在影片裏提出問題，在這裏留下做實驗的材料。你可以先猜答案，再翻原件、改數字、重做一次。即使不使用 AI，也能完成網頁上的練習。</p><a class="btn" href="${channel}" target="_blank" rel="noopener noreferrer">${icon('play',17)}前往 YouTube</a></div><img src="assets/desk.png" alt="Nim 的實驗桌"></div>
+function about(){return `<div class="wrap inner">${back()}<div class="bio"><div><h1>關於 Nim 實驗室</h1><p>你好，我是 Nim。我用廣東話講解 AI 工具，從修圖、製作影片到處理日常工作，透過一個個例子，示範操作和核對結果的方法。</p>
+<p>想由某個工具入手？在<a href="#videos">影片庫</a>搜尋名稱，或按主題挑選節目。每一集都有獨立頁面，附有實驗的集數還可以下載材料，跟着影片親自試一次。</p>
+${networks()}</div><img src="assets/desk.png" alt="Nim 的實驗桌"></div>
 <section class="module"><h2>材料從哪裏來？</h2><p>聲畫及免運實驗取材自 Nim 的 GPT-6.3 Astra 影片。網頁播放的是合成落球聲與模擬動畫，沒有呼叫 AI 或送出訂單。遇到資料不足時，保留未知也是一個答案。</p><h2>作品與使用說明</h2><p>網站與教材由 Nim 實驗室製作。首頁插畫以頻道原有角色為基礎，由 AI 輔助繪製。字體使用源泉圓體 GenSenRounded2 TW 2.100 的網頁子集。<a href="assets/fonts/OFL.txt" target="_blank" rel="noopener">字體授權</a></p><p>本網站沒有加入廣告或分析追蹤程式。練習材料可下載自用。其他作品的權利由原作者保留。</p></section></div>`}
-const chapter=(ep,h,d)=>`${back('labs','隨片實驗')}<div class="chapter"><div class="product">${names[ep]}</div><h1>${h}</h1><p class="desc">${d}</p></div>`;
+const chapter=(ep,h,d)=>`${back('astra-guide','Astra 正片與實驗')}<div class="chapter"><div class="product">${names[ep]}</div><h1>${h}</h1><p class="desc">${d}</p></div>`;
 const labEnd=next=>`<div class="actions">${zip('astra')}<a class="line" href="#resources">逐份取用材料 ${icon('arrow',17)}</a></div>
 <div class="next"><span>另一個實驗</span><a href="#${next}">${next==='shipping'?'滿 100 元，還要付運費？':'球落地的聲音，慢了多少？'} ${icon('arrow')}</a></div>`;
 function astra(){return `<div class="wrap inner">
@@ -154,14 +286,19 @@ if(l.hash&&l.hash===location.hash&&!l.target){e.preventDefault();render()}
 });
 function render(){
   stopSound();menu(false);
-  const pages={home,labs:home,prompts,resources,about,astra,shipping};
-  const k=location.hash.slice(1),page=Object.hasOwn(pages,k)?k:'home';
-  const titles={home:'AI 隨片實驗',labs:'隨片實驗',prompts:'提示詞庫',resources:'資源下載',about:'關於 Nim',astra:'GPT-6.3 Astra 的落球實驗',shipping:'GPT-6.3 Astra 免運門檻'};
-  document.title=titles[page]+'｜Nim 實驗室';
-  $('#main').innerHTML=pages[page]();
-  $$('#nav a').forEach(a=>{if(a.hash==='#'+((page==='astra'||page==='shipping')?'labs':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const [key,query]=location.hash.slice(1).split('?');
+  const params=new URLSearchParams(query);
+  const pages={home,labs,videos:archive,prompts,resources,about,astra,shipping};
+  const titles={home:'廣東話 AI 教學與實測',videos:'影片庫',labs:'隨片實驗',prompts:'提示詞庫',resources:'資源下載',about:'關於 Nim',astra:'GPT-6.3 Astra 的落球實驗',shipping:'GPT-6.3 Astra 免運門檻'};
+  const video=videos.find(v=>key===guides[v.id] || key==='video/'+v.id);
+  const page=video?'videos':Object.hasOwn(pages,key)?key:'home';
+  document.title=(video?video.title:titles[page])+'｜Nim 實驗室';
+  $('#main').innerHTML=video?detail(video):pages[page]();
+  const section=(page==='astra'||page==='shipping')?'labs':page;
+  $$('#nav a').forEach(a=>{if(a.hash==='#'+section)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(page==='videos'&&!video)setupArchive(params);
   if(page==='astra')setupAstra();if(page==='shipping')setupShipping();if(page==='prompts')setupLibrary();
-  $('#main').focus({preventScroll:true});if(page==='labs')$('#labs').scrollIntoView();else window.scrollTo(0,0)
+  $('#main').focus({preventScroll:true});window.scrollTo(0,0)
 }
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('hashchange',render);
