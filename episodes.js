@@ -1,5 +1,13 @@
 window.NIM_EPISODES = [
   {
+    "id": "TDLHxIpnyRQ",
+    "title": "Google Antigravity 新手教學｜從安裝到讓 AI 做出桌遊比價工具",
+    "date": "2026-12-16",
+    "topic": "AI 工具",
+    "summary": "從安裝、登入到選模型，跟着用 Google Antigravity 把兩份場地報價做成離線比價網頁。試改人數、同桌要求和優惠，再用專案規則與 Skill 核對新報價。附九段提示詞和完成示範。",
+    "image": "assets/episodes/TDLHxIpnyRQ.jpg"
+  },
+  {
     "id": "oUSKWAYbEf4",
     "title": "GPT-6.3 Astra 能找出聲畫不同步嗎？",
     "date": "2026-12-13",

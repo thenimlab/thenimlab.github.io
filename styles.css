@@ -117,3 +117,5 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.95;pa
   .metadata b{font-size:11px}
   .episode .actions{column-gap:12px}
 }
+.episode h1,.shelf h2,.module h2{text-wrap:balance}
+.episode h1 .phrase{white-space:nowrap}

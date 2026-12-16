@@ -4,6 +4,12 @@
 
 這裏收錄 Nim 實驗室的隨片教材。想跟着影片做一次，可以直接在官網試做，或下載練習表，用自己的試算表核對答案。
 
+## Google Antigravity｜從兩份報價到桌遊比價工具
+
+[本集專頁](https://thenimlab.github.io/videos/TDLHxIpnyRQ/)　·　[觀看正片](https://www.youtube.com/watch?v=TDLHxIpnyRQ)　·　[下載兩份起始報價](https://thenimlab.github.io/resources/boardgame/start.zip)　·　[試用示範網頁](https://thenimlab.github.io/resources/boardgame/demo.html)
+
+多一位朋友，為甚麼要多付 380 元？把人數從四調到五，再用第二桌半價測試「一定要同桌」的條件。跟着[九段提示詞](resources/boardgame/prompts.md)自己做一次，或查看[教材與練習步驟](resources/boardgame/)和[完整練習包](https://thenimlab.github.io/resources/boardgame/boardgame-practice.zip)。
+
 ## GPT-6.3 Astra｜聲畫同步與免運門檻
 
 [本集專頁](https://thenimlab.github.io/videos/oUSKWAYbEf4/)　·　[觀看正片](https://www.youtube.com/watch?v=oUSKWAYbEf4)　·　[下載完整練習包](https://thenimlab.github.io/resources/astra/astra-practice.zip)
