@@ -1,5 +1,21 @@
 window.NIM_EPISODES = [
   {
+    "id": "3m09jOa14Xk",
+    "title": "OpenAI 用 GPT-Ada 兩星期做出兩款遊戲，AI 到底做了多少？",
+    "date": "2026-12-22",
+    "topic": "AI 工具",
+    "summary": "一隻木鴨為甚麼要做四小時？從《CRITTERZ》的洞穴到《Bite Size Town》的木鴨，對照製作人訪談與 Windows 和 M5 Mac 玩家錄影，看看兩星期的開發時間裏，哪些工作由 AI 完成，哪些要靠人反覆修改。",
+    "image": "assets/episodes/3m09jOa14Xk.jpg"
+  },
+  {
+    "id": "jrap0twoKMo",
+    "title": "叫 AI 敲兩下門，有多難？拆解可靈 4.5 Preview 與 Google Flow",
+    "date": "2026-12-17",
+    "topic": "影像創作",
+    "summary": "劇本寫明敲兩下門，畫面裏的手敲了幾下？比較可靈 Kling 4.5 Preview 的 45 秒故事與 Google Flow Agent 的分鏡示範，從敲門聲和換外套後的戒指，判斷哪裏能靠剪接補救，哪裏值得重做。",
+    "image": "assets/episodes/jrap0twoKMo.jpg"
+  },
+  {
     "id": "TDLHxIpnyRQ",
     "title": "Google Antigravity 新手教學｜從安裝到讓 AI 做出桌遊比價工具",
     "date": "2026-12-16",

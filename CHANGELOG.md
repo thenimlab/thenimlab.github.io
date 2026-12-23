@@ -1,5 +1,9 @@
 # 更新紀錄
 
+## 2026 年 12 月 23 日 · 影片庫
+
+- 加入 [GPT-Ada 遊戲製作](https://thenimlab.github.io/videos/3m09jOa14Xk/) 和 [可靈 4.5 與 Google Flow](https://thenimlab.github.io/videos/jrap0twoKMo/) 兩集正片及四條相關短片。影片庫現收錄 24 部正片。
+
 ## 2026 年 12 月 16 日 · 桌遊比價工具
 
 - 新增 [Google Antigravity 教學](https://thenimlab.github.io/videos/TDLHxIpnyRQ/)、兩份練習報價、九段提示詞和可離線使用的示範網頁。
