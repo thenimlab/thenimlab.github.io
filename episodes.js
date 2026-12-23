@@ -1,5 +1,13 @@
 window.NIM_EPISODES = [
   {
+    "id": "e3YOLo8Gcjg",
+    "title": "Claude 5.6 免費版夠用嗎？Sonnet 和 Opus 怎麼選？",
+    "date": "2026-12-24",
+    "topic": "AI 工具",
+    "summary": "拼圖比賽一邊領先 11 塊，最後誰會勝出？從鵜鶘騎單車、水晶球到兩張收據，看看哪些工作交給 Sonnet 就夠，甚麼時候值得用 Opus。再試用兩句指令，找出講座改時間後漏改的地方。",
+    "image": "assets/episodes/e3YOLo8Gcjg.jpg"
+  },
+  {
     "id": "3m09jOa14Xk",
     "title": "OpenAI 用 GPT-Ada 兩星期做出兩款遊戲，AI 到底做了多少？",
     "date": "2026-12-22",

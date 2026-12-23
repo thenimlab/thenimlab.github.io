@@ -1,5 +1,9 @@
 # 更新紀錄
 
+## 2026 年 12 月 24 日 · Claude 5.6
+
+- 新增 [Claude 5.6 免費版夠用嗎？](https://thenimlab.github.io/videos/e3YOLo8Gcjg/)、三條短片、六個章節及兩句校稿指令。影片庫收錄 25 部正片。
+
 ## 2026 年 12 月 23 日 · 影片庫
 
 - 加入 [GPT-Ada 遊戲製作](https://thenimlab.github.io/videos/3m09jOa14Xk/) 和 [可靈 4.5 與 Google Flow](https://thenimlab.github.io/videos/jrap0twoKMo/) 兩集正片及四條相關短片。影片庫現收錄 24 部正片。
