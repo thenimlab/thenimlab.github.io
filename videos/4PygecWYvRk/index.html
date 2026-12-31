@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copilot 定時任務改錯檔案？先別按整檔復原，看懂 Stop 與本機歷史補救｜Nim 實驗室</title>
+<meta name="description" content="假設 Copilot 把會議記錄裡的交件日期從星期五改成星期三，按停就能復原嗎？公告沒說明已寫入的修改會怎樣處理，先查檔案差異。用兩份副本比較整檔復原和 IntelliJ IDEA 的本機歷史，看看怎樣改回日期，又保住剛加的三個名字。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://thenimlab.github.io/videos/4PygecWYvRk/">
+<meta property="og:site_name" content="Nim 實驗室">
+<meta property="og:locale" content="zh_HK">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Copilot 定時任務改錯檔案？先別按整檔復原，看懂 Stop 與本機歷史補救｜Nim 實驗室">
+<meta property="og:description" content="假設 Copilot 把會議記錄裡的交件日期從星期五改成星期三，按停就能復原嗎？公告沒說明已寫入的修改會怎樣處理，先查檔案差異。用兩份副本比較整檔復原和 IntelliJ IDEA 的本機歷史，看看怎樣改回日期，又保住剛加的三個名字。">
+<meta property="og:url" content="https://thenimlab.github.io/videos/4PygecWYvRk/">
+<meta property="og:image" content="https://thenimlab.github.io/assets/episodes/4PygecWYvRk.jpg">
+<meta property="og:image:alt" content="Copilot 定時任務改錯檔案？先別按整檔復原，看懂 Stop 與本機歷史補救">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://thenimlab.github.io/videos/4PygecWYvRk/#webpage","url":"https://thenimlab.github.io/videos/4PygecWYvRk/","name":"Copilot 定時任務改錯檔案？先別按整檔復原，看懂 Stop 與本機歷史補救","description":"假設 Copilot 把會議記錄裡的交件日期從星期五改成星期三，按停就能復原嗎？公告沒說明已寫入的修改會怎樣處理，先查檔案差異。用兩份副本比較整檔復原和 IntelliJ IDEA 的本機歷史，看看怎樣改回日期，又保住剛加的三個名字。","inLanguage":"zh-Hant-HK","isPartOf":{"@id":"https://thenimlab.github.io/#website"},"publisher":{"@id":"https://thenimlab.github.io/#organization"},"image":"https://thenimlab.github.io/assets/episodes/4PygecWYvRk.jpg","significantLink":"https://www.youtube.com/watch?v=4PygecWYvRk","about":{"@type":"Thing","name":"工作流程"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nim 實驗室","item":"https://thenimlab.github.io/"},{"@type":"ListItem","position":2,"name":"影片庫","item":"https://thenimlab.github.io/videos/"},{"@type":"ListItem","position":3,"name":"Copilot 定時任務改錯檔案？先別按整檔復原，看懂 Stop 與本機歷史補救","item":"https://thenimlab.github.io/videos/4PygecWYvRk/"}]}}]}</script>
+<meta name="theme-color" content="#f9f7ee">
+<link rel="icon" href="../../assets/nim.jpg">
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至內容</a>
+<header class="mast">
+<div class="wrap mast-inner">
+<a class="brand" href="../../"><img alt="" src="../../assets/nim.jpg" width="45" height="45"><b>Nim 實驗室</b></a>
+<nav id="nav" aria-label="主要導覽"><a href="../../">首頁</a><a aria-current="page" href="../../videos/">影片</a><a href="../../resources/">資源</a><a href="../../about/">關於</a></nav>
+<a class="youtube" href="https://www.youtube.com/@thenimlab-h5k" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 28 20" width="21" height="16" aria-hidden="true"><rect x="0" y="0" rx="5.5" width="28" height="20" fill="#ce372a"/><path d="M11 5L19.5 10 11 15Z" fill="white"/></svg>YouTube<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg></a>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="開啟選單"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path stroke="currentColor" d="M3 5h18M3 12h18M3 19h18" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div></header>
+<main id="main" tabindex="-1"><div class="wrap article-page">
+    <a class="back" href="../"><svg width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></svg>影片</a>
+    <section class="lead story-lead film-lead">
+      <div class="lead-intro">
+        <p class="edition"><a href="../?topic=%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B">工作流程</a><time datetime="2026-12-29">2026.12.29</time><time class="runtime" datetime="PT12M47S"><svg width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 7v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0"/></svg>12:47</time></p>
+        <h1>Copilot <span class="keep">定時任務</span><span class="keep">改錯檔案</span>？<span class="episode-sub"><span class="keep">先別按整檔復原</span>，<span class="keep">看懂</span> Stop 與本機歷史補救</span></h1>
+      </div>
+      <a class="hero-cover" href="https://www.youtube.com/watch?v=4PygecWYvRk" target="_blank" rel="noopener noreferrer" aria-label="在 YouTube 看正片">
+      <img src="../../assets/episodes/4PygecWYvRk.jpg" srcset="../../assets/episodes/4PygecWYvRk-small.webp 768w, ../../assets/episodes/4PygecWYvRk.jpg 1280w" sizes="(max-width: 850px) 91vw, (max-width: 1260px) 51vw, 648px" width="1280" height="720" alt="Copilot 定時任務改錯檔案？先別按整檔復原，看懂 Stop 與本機歷史補救" fetchpriority="high"></a>
+      <div class="actions lead-actions"><a href="https://www.youtube.com/watch?v=4PygecWYvRk" class="btn" target="_blank" rel="noopener noreferrer"><svg width="19" height="19" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8Z"/></svg>看影片</a><a class="btn outline" href="#chapters"><svg width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5h2m3 0h13M3 12h2m3 0h13M3 19h2m3 0h13"/></svg>看章節</a></div>
+    </section>
+    <section class="answer-box">
+      <h2>這集講什麼</h2>
+      <p>假設 Copilot 把會議記錄裡的交件日期從星期五改成星期三，按停就能復原嗎？公告沒說明已寫入的修改會怎樣處理，先查檔案差異。用兩份副本比較整檔復原和 IntelliJ IDEA 的本機歷史，看看怎樣改回日期，又保住剛加的三個名字。</p>
+    </section>
+    <section id="chapters" class="home-block film-chapters">
+      <div class="heading block-heading"><h2>正片章節</h2></div>
+      <div class="chapter-list"><div>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=0s" target="_blank" rel="noopener noreferrer"><time datetime="PT0S">00:00</time><span>按停自動化就能復原嗎</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=11s" target="_blank" rel="noopener noreferrer"><time datetime="PT11S">00:11</time><span>官方公告確認了哪些功能</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=38s" target="_blank" rel="noopener noreferrer"><time datetime="PT38S">00:38</time><span><span class="keep">三個名字</span>和兩個日期</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=69s" target="_blank" rel="noopener noreferrer"><time datetime="PT69S">01:09</time><span>按停任務不等於自動復原</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=100s" target="_blank" rel="noopener noreferrer"><time datetime="PT100S">01:40</time><span>按停後第一步先查差異</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=129s" target="_blank" rel="noopener noreferrer"><time datetime="PT129S">02:09</time><span>為<span class="keep">什麼</span>直覺先按整檔復原</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=158s" target="_blank" rel="noopener noreferrer"><time datetime="PT158S">02:38</time><span>官方文件定義整檔復原</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=187s" target="_blank" rel="noopener noreferrer"><time datetime="PT187S">03:07</time><span>還原後還剩下哪些內容？</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=222s" target="_blank" rel="noopener noreferrer"><time datetime="PT222S">03:42</time><span>第一份副本，整份還原</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=252s" target="_blank" rel="noopener noreferrer"><time datetime="PT252S">04:12</time><span>哪些修改可以放棄？</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=287s" target="_blank" rel="noopener noreferrer"><time datetime="PT287S">04:47</time><span>抽走兩段錯改的原理</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=315s" target="_blank" rel="noopener noreferrer"><time datetime="PT315S">05:15</time><span>右鍵開啟本機歷史清單</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=343s" target="_blank" rel="noopener noreferrer"><time datetime="PT343S">05:43</time><span>先看範圍再按箭頭</span></a>
+      </div>
+      <div>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=375s" target="_blank" rel="noopener noreferrer"><time datetime="PT375S">06:15</time><span>核對名字和日期</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=401s" target="_blank" rel="noopener noreferrer"><time datetime="PT401S">06:41</time><span>局部還原的兩個關鍵條件</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=428s" target="_blank" rel="noopener noreferrer"><time datetime="PT428S">07:08</time><span>本機歷史能保留多久？</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=459s" target="_blank" rel="noopener noreferrer"><time datetime="PT459S">07:39</time><span>官方文件核對限制原文</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=491s" target="_blank" rel="noopener noreferrer"><time datetime="PT491S">08:11</time><span>本機歷史碰不到的盲區</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=523s" target="_blank" rel="noopener noreferrer"><time datetime="PT523S">08:43</time><span>自動化前手動打狀態標籤</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=551s" target="_blank" rel="noopener noreferrer"><time datetime="PT551S">09:11</time><span>標籤、提交和備份</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=580s" target="_blank" rel="noopener noreferrer"><time datetime="PT580S">09:40</time><span>先核對相容版本與資格</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=615s" target="_blank" rel="noopener noreferrer"><time datetime="PT615S">10:15</time><span>四個問題分開驗證</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=651s" target="_blank" rel="noopener noreferrer"><time datetime="PT651S">10:51</time><span>建獨立副本與兩輪測試</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=699s" target="_blank" rel="noopener noreferrer"><time datetime="PT699S">11:39</time><span>驗證停止效果與無效輪次</span></a>
+        <a href="https://www.youtube.com/watch?v=4PygecWYvRk&amp;t=729s" target="_blank" rel="noopener noreferrer"><time datetime="PT729S">12:09</time><span>可控才上線的日常守則</span></a>
+      </div></div>
+    </section>
+    <section class="home-block shorts"><div class="heading block-heading"><h2>本集短片</h2></div><div><a href="https://www.youtube.com/shorts/uFclNy6zw0A" class="short-link" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8Z"/></svg><span>Copilot 排程改錯檔？按停後先查差異，整檔復原可能連手寫修改都清走 <small>0:32</small></span><svg width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a></div></section>
+    <section class="shelf"><div class="heading"><h2 class="section-title"><i><svg width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 5c4-2 6-1 9 1 3-2 5-3 9-1v15c-3-2-6-1-9 0-3-1-6-2-9 0ZM12 6v14"/></svg></i>接着看</h2><a href="../../videos/" class="line">全部影片 <svg width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div><div class="video-grid"><article class="video-card" data-topic="工作流程" data-summary="五個朋友說要來吃火鍋，訂五位夠嗎？用虛構的合約和群組對話考 ChatGPT 和 Gemini，再試用三段提示詞，從原文逐句核對兩份聚餐名單，看看有沒有漏掉同一個人。">
+    <a href="../../videos/KkhUPOReVR0/">
+      <span class="thumbnail"><img src="../../assets/episodes/KkhUPOReVR0-small.webp" alt="" width="768" height="432" loading="lazy"></span>
+      <div class="metadata"><span>工作流程</span><time datetime="2026-12-31">2026.12.31</time><b>附短片</b></div>
+      <h3>ChatGPT、Gemini 查資料都拿滿分，還要互相檢查嗎？｜合約和聚餐<span class="keep">實測</span></h3>
+    </a>
+  </article><article class="video-card" data-topic="AI 工具" data-summary="以追蹤減價和查帳單為例，了解雲端任務的三個限制，再比較 Dots 和 Google Antigravity 各自適合的工作。">
+    <a href="../../videos/xQRjYaej0Ck/">
+      <span class="thumbnail"><img src="../../assets/episodes/xQRjYaej0Ck.jpg" alt="" width="1280" height="720" loading="lazy"></span>
+      <div class="metadata"><span>AI 工具</span><time datetime="2026-12-08">2026.12.08</time></div>
+      <h3>電腦關機後，ChatGPT Dots 還能工作嗎？</h3>
+    </a>
+  </article><article class="video-card" data-topic="AI 工具" data-summary="從安裝、登入到選模型，跟着用 Google Antigravity 把兩份場地報價做成離線比價網頁。試改人數、同桌要求和優惠，再用專案規則與 Skill 核對新報價。附九段提示詞和完成示範。">
+    <a href="../../videos/TDLHxIpnyRQ/">
+      <span class="thumbnail"><img src="../../assets/episodes/TDLHxIpnyRQ-small.webp" alt="" width="768" height="432" loading="lazy"></span>
+      <div class="metadata"><span>AI 工具</span><time datetime="2026-12-16">2026.12.16</time></div>
+      <h3>Google Antigravity 新手教學｜從安裝到讓 AI 做出桌遊比價工具</h3>
+    </a>
+  </article></div></section>
+
+    </div></main>
+<footer><div class="wrap end"><a href="../../" class="wordmark">Nim 實驗室</a><span>© 2026 Nim Lab</span>
+<div class="networks" aria-label="Nim 實驗室社交平台">
+<a href="https://www.youtube.com/@thenimlab-h5k" target="_blank" rel="noopener noreferrer">YouTube</a>
+<a href="https://www.facebook.com/profile.php?id=61594374443952" target="_blank" rel="noopener noreferrer">Facebook</a>
+<a href="https://www.instagram.com/thenimlab/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<a href="https://www.threads.com/@thenimlab" target="_blank" rel="noopener noreferrer">Threads</a>
+</div>
+<a href="https://github.com/thenimlab/thenimlab.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+<a href="../../privacy.html">隱私權政策</a>
+</div></footer>
+<div id="notice" role="status" aria-live="polite"></div>
+</body></html>

@@ -1,14 +1,38 @@
 # Nim 實驗室
 
-[官方網站](https://thenimlab.github.io/)　·　[影片庫](https://thenimlab.github.io/videos/)　·　[隨片實驗](https://thenimlab.github.io/labs/)　·　[提示詞庫](https://thenimlab.github.io/prompts/)　·　[資源下載](https://thenimlab.github.io/resources/)
+[官方網站](https://thenimlab.github.io/)　·　[影片庫](https://thenimlab.github.io/videos/)　·　[隨片資源](https://thenimlab.github.io/resources/)　·　[關於 Nim](https://thenimlab.github.io/about/)
 
-這裏收錄 Nim 實驗室的隨片教材。想跟着影片做一次，可以直接在官網試做，或下載練習表，用自己的試算表核對答案。
+這裡收錄 Nim 實驗室的隨片教材。[29 部影片](https://thenimlab.github.io/videos/)按主題整理，可在[隨片資源](https://thenimlab.github.io/resources/)找到 16 段提示詞。想跟着影片做一次，可以直接在官網試做，或下載練習表，用自己的試算表核對答案。
+
+## ChatGPT、Gemini｜兩份聚餐名單都漏了誰？
+
+[本集專頁](https://thenimlab.github.io/videos/KkhUPOReVR0/)　·　[觀看正片](https://www.youtube.com/watch?v=KkhUPOReVR0)　·　[三段提示詞](https://thenimlab.github.io/videos/KkhUPOReVR0/#dinner-prompts)
+
+五個朋友說要來吃火鍋，訂五位夠嗎？先開兩次新對話，讓 AI 分開列出名單甲和乙，再從原文逐句核對，看看兩份名單有沒有漏掉同一個人。
+
+## Copilot｜按停後，交件日期會自己改回來嗎？
+
+[本集專頁](https://thenimlab.github.io/videos/4PygecWYvRk/)　·　[觀看正片](https://www.youtube.com/watch?v=4PygecWYvRk)
+
+假設交件日期被改錯，先查差異，再用兩份副本比較整檔復原和本機歷史，看看怎樣保留自己加上的名字。
+
+## Gemini 4 Helium｜怎樣比較分數和費用？
+
+[本集專頁](https://thenimlab.github.io/videos/gsQZPlVzV3Q/)　·　[觀看正片](https://www.youtube.com/watch?v=gsQZPlVzV3Q)
+
+同一個模型，換個評測框架，分數會差多少？比較 Gemini 4 Helium 與 DeepSeek V4.1 Flash 的測試條件、收費和免費額度。
+
+## GitHub｜不知道工具叫什麼，怎樣找？
+
+[本集專頁](https://thenimlab.github.io/videos/gjvgCU5NvLI/)　·　[觀看正片](https://www.youtube.com/watch?v=gjvgCU5NvLI)　·　[一段提示詞和四組搜尋關鍵字](https://thenimlab.github.io/resources/#github)
+
+用城市路網、錄音轉字幕和重複照片三個例子，試試在 GitHub 搜尋工具。
 
 ## Google Antigravity｜從兩份報價到桌遊比價工具
 
 [本集專頁](https://thenimlab.github.io/videos/TDLHxIpnyRQ/)　·　[觀看正片](https://www.youtube.com/watch?v=TDLHxIpnyRQ)　·　[下載兩份起始報價](https://thenimlab.github.io/resources/boardgame/start.zip)　·　[試用示範網頁](https://thenimlab.github.io/resources/boardgame/demo.html)
 
-多一位朋友，為甚麼要多付 380 元？把人數從四調到五，再用第二桌半價測試「一定要同桌」的條件。跟着[九段提示詞](resources/boardgame/prompts.md)自己做一次，或查看[教材與練習步驟](resources/boardgame/)和[完整練習包](https://thenimlab.github.io/resources/boardgame/boardgame-practice.zip)。
+多一位朋友，為什麼要多付 380 元？把人數從四調到五，再用第二桌半價測試「一定要同桌」的條件。跟着[九段提示詞](resources/boardgame/prompts.md)自己做一次，或查看[教材與練習步驟](resources/boardgame/)和[完整練習包](https://thenimlab.github.io/resources/boardgame/boardgame-practice.zip)。
 
 ## GPT-6.3 Astra｜聲畫同步與免運門檻
 
@@ -25,4 +49,4 @@
 
 練習材料可下載自用。其他作品的權利由原作者保留。
 
-[關於 Nim](https://thenimlab.github.io/about/)　·　[更新紀錄](CHANGELOG.md)
+[更新紀錄](CHANGELOG.md)

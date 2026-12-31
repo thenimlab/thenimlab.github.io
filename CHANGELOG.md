@@ -1,12 +1,31 @@
 # 更新紀錄
 
+## 2026 年 12 月 31 日 · ChatGPT 和 Gemini 查漏實測
+
+- [隨片資源](https://thenimlab.github.io/resources/) 按集數整理實驗、提示詞和練習檔，可按種類篩選。
+- 新增 [ChatGPT、Gemini 查資料都拿滿分，還要互相檢查嗎？｜合約和聚餐實測](https://thenimlab.github.io/videos/KkhUPOReVR0/)、三條短片和六個章節。影片庫收錄 29 部正片。
+- [提示詞庫](https://thenimlab.github.io/prompts/) 加入三段核對聚餐名單的提示詞，合共 16 段。
+- [關於 Nim](https://thenimlab.github.io/about/) 補充新舊影片的講解語言。
+
+## 2026 年 12 月 29 日 · Copilot
+
+- 新增 [Copilot 定時任務與本機歷史](https://thenimlab.github.io/videos/4PygecWYvRk/)、一條短片和 25 個章節。
+
+## 2026 年 12 月 27 日 · Gemini 4 Helium
+
+- 新增 [Gemini 4 Helium 與 DeepSeek V4.1 Flash](https://thenimlab.github.io/videos/gsQZPlVzV3Q/)、三條短片和七個章節。
+
+## 2026 年 12 月 25 日 · GitHub
+
+- 新增 [用 GitHub 找工具](https://thenimlab.github.io/videos/gjvgCU5NvLI/)、三條短片和 19 個章節。[隨片資源](https://thenimlab.github.io/resources/#github) 附一段提示詞和四組搜尋關鍵字。
+
 ## 2026 年 12 月 24 日 · Claude 5.6
 
-- 新增 [Claude 5.6 免費版夠用嗎？](https://thenimlab.github.io/videos/e3YOLo8Gcjg/)、三條短片、六個章節及兩句校稿指令。影片庫收錄 25 部正片。
+- 新增 [Claude 5.6 免費版夠用嗎？](https://thenimlab.github.io/videos/e3YOLo8Gcjg/)、三條短片、六個章節及兩句校稿指令。當日影片庫收錄 25 部正片。
 
 ## 2026 年 12 月 23 日 · 影片庫
 
-- 加入 [GPT-Ada 遊戲製作](https://thenimlab.github.io/videos/3m09jOa14Xk/) 和 [可靈 4.5 與 Google Flow](https://thenimlab.github.io/videos/jrap0twoKMo/) 兩集正片及四條相關短片。影片庫現收錄 24 部正片。
+- 加入 [GPT-Ada 遊戲製作](https://thenimlab.github.io/videos/3m09jOa14Xk/) 和 [可靈 4.5 與 Google Flow](https://thenimlab.github.io/videos/jrap0twoKMo/) 兩集正片及四條相關短片。當日影片庫收錄 24 部正片。
 
 ## 2026 年 12 月 16 日 · 桌遊比價工具
 
@@ -23,8 +42,8 @@
 - [影片庫](https://thenimlab.github.io/videos/) 支援關鍵字搜尋和主題篩選，每集均有獨立網址。
 - [Astra 本集專頁](https://thenimlab.github.io/videos/oUSKWAYbEf4/) 集中正片、實驗、提示詞與教材。原有實驗及下載連結繼續有效。
 
-## 2026 年 12 月 13 日 · GPT-6.3 Astra v01
+## 2026 年 12 月 13 日 · GPT-6.3 Astra
 
 - 新增落球聲畫時間差和免運門檻兩個網頁實驗。
 - 提供三段可複製提示詞，並附三份 CSV、練習說明和參考答案。
-- [下載完整 ZIP](https://thenimlab.github.io/resources/astra/astra-practice.zip) 的 SHA-256 為 `6edc724da7e883e562111d0e22372ecf761e6feeb36f7b3f2b7cf54e3a2a6584`。
+- [下載完整練習包](https://thenimlab.github.io/resources/astra/astra-practice.zip)。

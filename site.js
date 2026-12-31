@@ -108,18 +108,31 @@ q.oninput=update;choose('#chips',info=>{ep=info.ep;update()})
 let toast;
 function notify(t){clearTimeout(toast);$('#notice').textContent=t;toast=setTimeout(()=>$('#notice').textContent='',3000)}
 async function copyPrompt(btn){
-const box=btn.closest('.prompt'),content=$('pre',box),str=content.textContent;
+const box=btn.closest('.prompt,.search-term'),content=$('pre',box),str=content.textContent;
 let done=false;
 try{await navigator.clipboard.writeText(str);done=true}catch{
 const input=document.createElement('textarea');input.className='temp';input.value=str;document.body.append(input);input.select();
 try{done=document.execCommand('copy')}catch{}input.remove();btn.focus({preventScroll:true})
 }
-if(!done){$('details',box).open=true;const range=document.createRange();range.selectNodeContents(content);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);notify('已選取提示詞，請按複製。');return}
-btn.innerHTML=icon('check',17)+'<span>已複製</span>';notify('已複製完整提示詞');setTimeout(()=>{btn.innerHTML=icon('copy',17)+'<span>複製</span>'},1900)
+const label=box.classList.contains('search-term')?'搜尋關鍵字':'提示詞';
+if(!done){const detail=$('details',box);if(detail)detail.open=true;const range=document.createRange();range.selectNodeContents(content);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);notify('已選取'+label+'，請按複製。');return}
+btn.innerHTML=icon('check',17)+'<span>已複製</span>';notify('已複製完整'+label);setTimeout(()=>{btn.innerHTML=icon('copy',17)+'<span>複製</span>'},1900)
 }
-function menu(open){$('#nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',String(open));$('#menu').setAttribute('aria-label',open?'關閉選單':'開啟選單')}
+function menu(open){
+  $('#nav').classList.toggle('open',open);
+  $('#menu').setAttribute('aria-expanded',String(open));
+  $('#menu').setAttribute('aria-label',open?'關閉選單':'開啟選單');
+  if(open) $('#nav a').focus({preventScroll:true});
+}
 $('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && $('#nav').classList.contains('open')){
+    menu(false);$('#menu').focus();
+  }
+});
+document.addEventListener('focusin',e=>{
+  if(!e.target.closest('#nav, #menu') && $('#nav').classList.contains('open'))menu(false);
+});
 document.addEventListener('click',e=>{
 const b=e.target.closest('[data-copy]');if(b)copyPrompt(b);
 if(!e.target.closest('#menu'))menu(false);
@@ -154,3 +167,50 @@ if($('#video-search'))setupArchive(new URLSearchParams(location.search));
 if($('#listen'))setupAstra();
 if($('#amount'))setupShipping();
 if($('#search'))setupLibrary();
+
+function setupResources(){
+  const input=$('#resource-search');
+  const buttons=$$('#resource-filters button');
+  const params=new URLSearchParams(location.search);
+  const clean=s=>s.normalize('NFKC').toLowerCase().replace(/[\s.-]+/g,'');
+  const groups=$$('.collection').map(group=>({
+    group,
+    title:clean($('.origin',group).textContent),
+    rows:$$('.supply > [data-kind]:not(.group-note,.term-note)',group).map(row=>({
+      row,words:clean(row.textContent),kind:row.dataset.kind
+    }))
+  }));
+  let type=buttons.find(b=>b.dataset.filter===params.get('type'))?.dataset.filter || 'all';
+  input.value=params.get('q')||'';
+  function update(save){
+    const query=clean(input.value);
+    let count=0;
+    for(const {group,title,rows} of groups){
+      let any=false;
+      for(const {row,words,kind} of rows){
+        row.hidden=(type!=='all' && type!==kind) || !(title.includes(query)||words.includes(query));
+        if(!row.hidden)any=true;
+        if(row.matches('.files') && !row.hidden)row.open=type==='download'||!!query;
+      }
+      const note=$('.term-note',group);
+      if(note)note.hidden=!$('.search-term:not([hidden])',group);
+      group.hidden=!any;
+      if(any)count++;
+    }
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===type)));
+    $('#resource-count').textContent='共 '+count+' 集';
+    $('#resource-empty').hidden=count>0;
+    if(save){
+      const url=new URL(location.href);
+      url.hash='';
+      if(type==='all')url.searchParams.delete('type');else url.searchParams.set('type',type);
+      if(input.value.trim())url.searchParams.set('q',input.value.trim());else url.searchParams.delete('q');
+      history.replaceState(null,'',url);
+    }
+  }
+  buttons.forEach(b=>b.onclick=()=>{type=b.dataset.filter;update(true)});
+  input.addEventListener('input',()=>update(true));
+  $('#resource-empty button').onclick=()=>{type='all';input.value='';update(true);input.focus()};
+  update(false);
+}
+if($('#resource-filters'))setupResources();

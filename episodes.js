@@ -1,10 +1,42 @@
 window.NIM_EPISODES = [
   {
+    "id": "KkhUPOReVR0",
+    "title": "ChatGPT、Gemini 查資料都拿滿分，還要互相檢查嗎？｜合約和聚餐實測",
+    "date": "2026-12-31",
+    "topic": "工作流程",
+    "summary": "五個朋友說要來吃火鍋，訂五位夠嗎？用虛構的合約和群組對話考 ChatGPT 和 Gemini，再試用三段提示詞，從原文逐句核對兩份聚餐名單，看看有沒有漏掉同一個人。",
+    "image": "assets/episodes/KkhUPOReVR0.jpg"
+  },
+  {
+    "id": "4PygecWYvRk",
+    "title": "Copilot 定時任務改錯檔案？先別按整檔復原，看懂 Stop 與本機歷史補救",
+    "date": "2026-12-29",
+    "topic": "工作流程",
+    "summary": "假設 Copilot 把會議記錄裡的交件日期從星期五改成星期三，按停就能復原嗎？公告沒說明已寫入的修改會怎樣處理，先查檔案差異。用兩份副本比較整檔復原和 IntelliJ IDEA 的本機歷史，看看怎樣改回日期，又保住剛加的三個名字。",
+    "image": "assets/episodes/4PygecWYvRk.jpg"
+  },
+  {
+    "id": "gsQZPlVzV3Q",
+    "title": "Google 剛出 Gemini 4 Helium！免費就能用、比前代省 40% Token？對決 DeepSeek V4.1 Flash（香港免 VPN 與真實成本全拆解）",
+    "date": "2026-12-27",
+    "topic": "AI 工具",
+    "summary": "同一個 DeepSeek V4.1 Flash 做同一份寫程式測試，為什麼一次得 28.3%，另一次卻有 61.1%？先看兩次用了什麼評測框架。再比較 Gemini 4 Helium 和 DeepSeek 的收費、快取和免費額度，看看省下的 Token 怎樣反映在帳單上。",
+    "image": "assets/episodes/gsQZPlVzV3Q.jpg"
+  },
+  {
+    "id": "gjvgCU5NvLI",
+    "title": "完全不會寫程式，GitHub 有什麼用？3 個例子帶你自己找工具",
+    "date": "2026-12-25",
+    "topic": "工作流程",
+    "summary": "只看過一張香港街道圖，連工具叫什麼都不知道，怎樣在 GitHub 找到它？先說清楚手上有什麼、想做什麼，再用英文關鍵字搜尋。從畫地圖、把錄音轉成字幕到找出重複照片，看看哪些工具可以直接用，哪些要先安裝。",
+    "image": "assets/episodes/gjvgCU5NvLI.jpg"
+  },
+  {
     "id": "e3YOLo8Gcjg",
     "title": "Claude 5.6 免費版夠用嗎？Sonnet 和 Opus 怎麼選？",
     "date": "2026-12-24",
     "topic": "AI 工具",
-    "summary": "拼圖比賽一邊領先 11 塊，最後誰會勝出？從鵜鶘騎單車、水晶球到兩張收據，看看哪些工作交給 Sonnet 就夠，甚麼時候值得用 Opus。再試用兩句指令，找出講座改時間後漏改的地方。",
+    "summary": "拼圖比賽一邊領先 11 塊，最後誰會勝出？從鵜鶘騎單車、水晶球到兩張收據，看看哪些工作交給 Sonnet 就夠，什麼時候值得用 Opus。再試用兩句指令，找出講座改時間後漏改的地方。",
     "image": "assets/episodes/e3YOLo8Gcjg.jpg"
   },
   {
@@ -12,7 +44,7 @@ window.NIM_EPISODES = [
     "title": "OpenAI 用 GPT-Ada 兩星期做出兩款遊戲，AI 到底做了多少？",
     "date": "2026-12-22",
     "topic": "AI 工具",
-    "summary": "一隻木鴨為甚麼要做四小時？從《CRITTERZ》的洞穴到《Bite Size Town》的木鴨，對照製作人訪談與 Windows 和 M5 Mac 玩家錄影，看看兩星期的開發時間裏，哪些工作由 AI 完成，哪些要靠人反覆修改。",
+    "summary": "一隻木鴨為什麼要做四小時？從《CRITTERZ》的洞穴到《Bite Size Town》的木鴨，對照製作人訪談與 Windows 和 M5 Mac 玩家錄影，看看兩星期的開發時間裡，哪些工作由 AI 完成，哪些要靠人反覆修改。",
     "image": "assets/episodes/3m09jOa14Xk.jpg"
   },
   {
@@ -20,7 +52,7 @@ window.NIM_EPISODES = [
     "title": "叫 AI 敲兩下門，有多難？拆解可靈 4.5 Preview 與 Google Flow",
     "date": "2026-12-17",
     "topic": "影像創作",
-    "summary": "劇本寫明敲兩下門，畫面裏的手敲了幾下？比較可靈 Kling 4.5 Preview 的 45 秒故事與 Google Flow Agent 的分鏡示範，從敲門聲和換外套後的戒指，判斷哪裏能靠剪接補救，哪裏值得重做。",
+    "summary": "劇本寫明敲兩下門，畫面裡的手敲了幾下？比較可靈 Kling 4.5 Preview 的 45 秒故事與 Google Flow Agent 的分鏡示範，從敲門聲和換外套後的戒指，判斷哪裡能靠剪接補救，哪裡值得重做。",
     "image": "assets/episodes/jrap0twoKMo.jpg"
   },
   {
@@ -92,7 +124,7 @@ window.NIM_EPISODES = [
     "title": "香港使用 Gemini 4 Neon，月費包括 API 嗎？",
     "date": "2026-11-21",
     "topic": "AI 工具",
-    "summary": "分開看香港 App 月費、用量和開發者帳單。從找文章到寫程式，看看為甚麼較便宜的模型會隨任務改變。",
+    "summary": "分開看香港 App 月費、用量和開發者帳單。從找文章到寫程式，看看為什麼較便宜的模型會隨任務改變。",
     "image": "assets/episodes/El8nIaF3BRA.jpg"
   },
   {
