@@ -1,5 +1,6 @@
 # 更新紀錄
 
+- 2027 年 1 月 1 日 · 將 [GPT-6.3 Astra](https://thenimlab.github.io/videos/oUSKWAYbEf4/) 專頁的播放圖示移至封面右下角，避免遮住文字。
 - 2027 年 1 月 1 日 · 同步更新 [Copilot](https://thenimlab.github.io/videos/4PygecWYvRk/) 和 [GPT-6.3 Astra](https://thenimlab.github.io/videos/oUSKWAYbEf4/) 兩集的影片標題及封面。
 
 ## 2026 年 12 月 31 日 · ChatGPT 和 Gemini 查漏實測
