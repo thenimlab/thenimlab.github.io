@@ -1,5 +1,7 @@
 # 更新紀錄
 
+- 2027 年 1 月 1 日 · 同步更新 [Copilot](https://thenimlab.github.io/videos/4PygecWYvRk/) 和 [GPT-6.3 Astra](https://thenimlab.github.io/videos/oUSKWAYbEf4/) 兩集的影片標題及封面。
+
 ## 2026 年 12 月 31 日 · ChatGPT 和 Gemini 查漏實測
 
 - [隨片資源](https://thenimlab.github.io/resources/) 按集數整理實驗、提示詞和練習檔，可按種類篩選。

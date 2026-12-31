@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Copilot 定時任務改錯檔案？先別按整檔復原，看懂 Stop 與本機歷史補救｜Nim 實驗室</title>
+<title>Copilot 定時任務改錯檔案？按停後先看差異｜Nim 實驗室</title>
 <meta name="description" content="假設 Copilot 把會議記錄裡的交件日期從星期五改成星期三，按停就能復原嗎？公告沒說明已寫入的修改會怎樣處理，先查檔案差異。用兩份副本比較整檔復原和 IntelliJ IDEA 的本機歷史，看看怎樣改回日期，又保住剛加的三個名字。">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://thenimlab.github.io/videos/4PygecWYvRk/">
 <meta property="og:site_name" content="Nim 實驗室">
 <meta property="og:locale" content="zh_HK">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Copilot 定時任務改錯檔案？先別按整檔復原，看懂 Stop 與本機歷史補救｜Nim 實驗室">
+<meta property="og:title" content="Copilot 定時任務改錯檔案？按停後先看差異｜Nim 實驗室">
 <meta property="og:description" content="假設 Copilot 把會議記錄裡的交件日期從星期五改成星期三，按停就能復原嗎？公告沒說明已寫入的修改會怎樣處理，先查檔案差異。用兩份副本比較整檔復原和 IntelliJ IDEA 的本機歷史，看看怎樣改回日期，又保住剛加的三個名字。">
 <meta property="og:url" content="https://thenimlab.github.io/videos/4PygecWYvRk/">
 <meta property="og:image" content="https://thenimlab.github.io/assets/episodes/4PygecWYvRk.jpg">
-<meta property="og:image:alt" content="Copilot 定時任務改錯檔案？先別按整檔復原，看懂 Stop 與本機歷史補救">
+<meta property="og:image:alt" content="Copilot 定時任務改錯檔案？按停後先看差異">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://thenimlab.github.io/videos/4PygecWYvRk/#webpage","url":"https://thenimlab.github.io/videos/4PygecWYvRk/","name":"Copilot 定時任務改錯檔案？先別按整檔復原，看懂 Stop 與本機歷史補救","description":"假設 Copilot 把會議記錄裡的交件日期從星期五改成星期三，按停就能復原嗎？公告沒說明已寫入的修改會怎樣處理，先查檔案差異。用兩份副本比較整檔復原和 IntelliJ IDEA 的本機歷史，看看怎樣改回日期，又保住剛加的三個名字。","inLanguage":"zh-Hant-HK","isPartOf":{"@id":"https://thenimlab.github.io/#website"},"publisher":{"@id":"https://thenimlab.github.io/#organization"},"image":"https://thenimlab.github.io/assets/episodes/4PygecWYvRk.jpg","significantLink":"https://www.youtube.com/watch?v=4PygecWYvRk","about":{"@type":"Thing","name":"工作流程"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nim 實驗室","item":"https://thenimlab.github.io/"},{"@type":"ListItem","position":2,"name":"影片庫","item":"https://thenimlab.github.io/videos/"},{"@type":"ListItem","position":3,"name":"Copilot 定時任務改錯檔案？先別按整檔復原，看懂 Stop 與本機歷史補救","item":"https://thenimlab.github.io/videos/4PygecWYvRk/"}]}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://thenimlab.github.io/videos/4PygecWYvRk/#webpage","url":"https://thenimlab.github.io/videos/4PygecWYvRk/","name":"Copilot 定時任務改錯檔案？按停後先看差異","description":"假設 Copilot 把會議記錄裡的交件日期從星期五改成星期三，按停就能復原嗎？公告沒說明已寫入的修改會怎樣處理，先查檔案差異。用兩份副本比較整檔復原和 IntelliJ IDEA 的本機歷史，看看怎樣改回日期，又保住剛加的三個名字。","inLanguage":"zh-Hant-HK","isPartOf":{"@id":"https://thenimlab.github.io/#website"},"publisher":{"@id":"https://thenimlab.github.io/#organization"},"image":"https://thenimlab.github.io/assets/episodes/4PygecWYvRk.jpg","significantLink":"https://www.youtube.com/watch?v=4PygecWYvRk","about":{"@type":"Thing","name":"工作流程"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nim 實驗室","item":"https://thenimlab.github.io/"},{"@type":"ListItem","position":2,"name":"影片庫","item":"https://thenimlab.github.io/videos/"},{"@type":"ListItem","position":3,"name":"Copilot 定時任務改錯檔案？按停後先看差異","item":"https://thenimlab.github.io/videos/4PygecWYvRk/"}]}}]}</script>
 <meta name="theme-color" content="#f9f7ee">
 <link rel="icon" href="../../assets/nim.jpg">
 <link rel="stylesheet" href="../../styles.css">
@@ -36,10 +36,10 @@
     <section class="lead story-lead film-lead">
       <div class="lead-intro">
         <p class="edition"><a href="../?topic=%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B">工作流程</a><time datetime="2026-12-29">2026.12.29</time><time class="runtime" datetime="PT12M47S"><svg width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 7v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0"/></svg>12:47</time></p>
-        <h1>Copilot <span class="keep">定時任務</span><span class="keep">改錯檔案</span>？<span class="episode-sub"><span class="keep">先別按整檔復原</span>，<span class="keep">看懂</span> Stop 與本機歷史補救</span></h1>
+        <h1>Copilot <span class="keep">定時任務</span><span class="keep">改錯檔案？</span><span class="episode-sub"><span class="keep">按停後先看差異</span></span></h1>
       </div>
       <a class="hero-cover" href="https://www.youtube.com/watch?v=4PygecWYvRk" target="_blank" rel="noopener noreferrer" aria-label="在 YouTube 看正片">
-      <img src="../../assets/episodes/4PygecWYvRk.jpg" srcset="../../assets/episodes/4PygecWYvRk-small.webp 768w, ../../assets/episodes/4PygecWYvRk.jpg 1280w" sizes="(max-width: 850px) 91vw, (max-width: 1260px) 51vw, 648px" width="1280" height="720" alt="Copilot 定時任務改錯檔案？先別按整檔復原，看懂 Stop 與本機歷史補救" fetchpriority="high"></a>
+      <img src="../../assets/episodes/4PygecWYvRk.jpg" srcset="../../assets/episodes/4PygecWYvRk-small.webp 768w, ../../assets/episodes/4PygecWYvRk.jpg 1280w" sizes="(max-width: 850px) 91vw, (max-width: 1260px) 51vw, 648px" width="1280" height="720" alt="Copilot 定時任務改錯檔案？按停後先看差異" fetchpriority="high"></a>
       <div class="actions lead-actions"><a href="https://www.youtube.com/watch?v=4PygecWYvRk" class="btn" target="_blank" rel="noopener noreferrer"><svg width="19" height="19" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8Z"/></svg>看影片</a><a class="btn outline" href="#chapters"><svg width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5h2m3 0h13M3 12h2m3 0h13M3 19h2m3 0h13"/></svg>看章節</a></div>
     </section>
     <section class="answer-box">

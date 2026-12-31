@@ -10,7 +10,7 @@
 
 五個朋友說要來吃火鍋，訂五位夠嗎？先開兩次新對話，讓 AI 分開列出名單甲和乙，再從原文逐句核對，看看兩份名單有沒有漏掉同一個人。
 
-## Copilot｜按停後，交件日期會自己改回來嗎？
+## Copilot 定時任務改錯檔案？按停後先看差異
 
 [本集專頁](https://thenimlab.github.io/videos/4PygecWYvRk/)　·　[觀看正片](https://www.youtube.com/watch?v=4PygecWYvRk)
 
@@ -34,7 +34,7 @@
 
 多一位朋友，為什麼要多付 380 元？把人數從四調到五，再用第二桌半價測試「一定要同桌」的條件。跟着[九段提示詞](resources/boardgame/prompts.md)自己做一次，或查看[教材與練習步驟](resources/boardgame/)和[完整練習包](https://thenimlab.github.io/resources/boardgame/boardgame-practice.zip)。
 
-## GPT-6.3 Astra｜聲畫同步與免運門檻
+## GPT-6.3 Astra 檢查影片｜怎樣核對聲畫同步？
 
 [本集專頁](https://thenimlab.github.io/videos/oUSKWAYbEf4/)　·　[觀看正片](https://www.youtube.com/watch?v=oUSKWAYbEf4)　·　[下載完整練習包](https://thenimlab.github.io/resources/astra/astra-practice.zip)
 

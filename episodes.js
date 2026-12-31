@@ -9,7 +9,7 @@ window.NIM_EPISODES = [
   },
   {
     "id": "4PygecWYvRk",
-    "title": "Copilot 定時任務改錯檔案？先別按整檔復原，看懂 Stop 與本機歷史補救",
+    "title": "Copilot 定時任務改錯檔案？按停後先看差異",
     "date": "2026-12-29",
     "topic": "工作流程",
     "summary": "假設 Copilot 把會議記錄裡的交件日期從星期五改成星期三，按停就能復原嗎？公告沒說明已寫入的修改會怎樣處理，先查檔案差異。用兩份副本比較整檔復原和 IntelliJ IDEA 的本機歷史，看看怎樣改回日期，又保住剛加的三個名字。",
@@ -65,7 +65,7 @@ window.NIM_EPISODES = [
   },
   {
     "id": "oUSKWAYbEf4",
-    "title": "GPT-6.3 Astra 能找出聲畫不同步嗎？",
+    "title": "GPT-6.3 Astra 檢查影片｜怎樣核對聲畫同步？",
     "date": "2026-12-13",
     "topic": "工作流程",
     "summary": "聽兩次網球落地，對照時間軸找出延遲的一次。再用三筆訂單測試免運門檻，最後看看讓 AI 長時間工作前，應該訂下哪些停止條件。",
