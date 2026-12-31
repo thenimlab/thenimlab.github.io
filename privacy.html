@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f9f7ee">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>nim-uploader 隱私權政策｜Nim 實驗室</title>
+  <meta name="description" content="Nim 實驗室自用上載工具 nim-uploader 怎樣處理 YouTube 資料、保留上載紀錄，以及如何撤銷授權和刪除資料。">
+  <link rel="canonical" href="https://thenimlab.github.io/privacy.html">
+  <link rel="icon" href="./assets/nim.jpg">
+  <style>
+    @font-face {
+      font-family: NimHan; src: url("./assets/fonts/nim-zh.woff") format("woff");
+      font-weight: 700; font-display: swap;
+    }
+    @font-face {
+      font-family: NimLatin; src: url("./assets/fonts/nim-latin.woff") format("woff");
+      font-weight: 400; font-display: swap; unicode-range: U+0020-007E, U+00A0-00FF;
+    }
+    :root {
+      --ink: #25231e; --text: #494436; --accent: #91490e;
+      --green: #356354; --line: #d9d2bd; --mesh: #9c7c3b0f;
+      --type: "Noto Sans HK", "PingFang HK", "Noto Sans TC", "PingFang TC",
+        "Microsoft JhengHei", "Noto Sans CJK HK", "Noto Sans CJK TC", sans-serif;
+      font: 100%/1.8 var(--type);
+      font-synthesis: none;
+      color: var(--ink); background: #f9f7ee; scroll-padding-top: 18px;
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, p { margin: 0 }
+    body {
+      background: linear-gradient(var(--mesh) 1px,transparent 1px),
+        linear-gradient(90deg,var(--mesh) 1px,transparent 1px),
+        radial-gradient(ellipse at 40% 10%,#fffdf7b0,transparent 68%);
+      background-size: 26px 26px, 26px 26px, auto;
+      overflow-wrap: break-word; line-break: strict;
+    }
+    a { color: var(--accent); text-underline-offset: .23em; text-decoration-thickness: 1px }
+    a:hover { color: #602f08; text-decoration-thickness: 2px }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 4px }
+    ::selection { background: #f9d68f }
+    .skip { position: fixed; top: -12rem; left: 10px; padding: 6px 12px; background: white }
+    .skip:focus { top: 10px; z-index: 1 }
+    .wrap { width: min(1152px,88%); margin-inline: auto }
+    .mast { background: #fcfaf2ed; border-bottom: 1px solid #dfd9c9 }
+    .bar, .brand, nav, .youtube, .meta, .byline, .jump, h2, .end { display: flex; align-items: center; gap: 10px }
+    .bar, .meta, .end { justify-content: space-between }
+    .bar { min-height: 80px }
+    .bar a, .end a { color: inherit; text-decoration: none }
+    .bar a:hover, .end a:hover { color: var(--accent); text-decoration: underline }
+    .brand { font-size: 1.5625rem; letter-spacing: -.7px }
+    .brand b, h1, h2, .end b { font-weight: 700 }
+    /* Keep the site's single-weight subsets on labels they cover in full. */
+    .skip, .end .jump { font-family: NimHan, var(--type); font-weight: 700 }
+    .youtube, .meta .jump { font-family: NimLatin, var(--type) }
+    .portrait {
+      display: grid; place-items: center; position: relative; width: 46px; aspect-ratio: 1;
+      border-radius: 50%; background: #f3e3c9; color: var(--accent);
+      box-shadow: 0 0 0 1px #7254312b; font-weight: bold;
+    }
+    .portrait::after {
+      content: ""; position: absolute; inset: 0; border-radius: 50%;
+      background: center / cover no-repeat url("./assets/nim.jpg");
+    }
+    nav { margin-left: auto; margin-right: clamp(18px,4vw,66px); gap: clamp(20px,3.3vw,51px) }
+    nav a { padding-block: 8px; white-space: nowrap; font-weight: 600 }
+    .youtube {
+      padding: 7px 14px 7px 16px; gap: 8px; font-size: .9375rem; line-height: 1.75;
+      border: 1px solid #c9c0ac; border-radius: 25px; background: #fffcf6;
+    }
+    main { width: min(49rem,88%); margin: 0 auto; padding-block: clamp(32px,4.1vw,62px) 48px }
+    .meta { color: var(--green); font-size: .9375rem }
+    .byline { font-weight: 600; letter-spacing: .04em }
+    .byline span { letter-spacing: .09em; font-size: .875rem }
+    .byline::before { content: ""; order: 1; width: 34px; height: 1px; background: currentColor }
+    .byline b { order: 2; font-weight: inherit }
+    .jump { gap: 6px; padding-block: 7px; line-height: 1.6 }
+    h1 { font-size: clamp(2.35rem, 5vw, 3.55rem); line-height: 1.34; margin: 5px 0 17px }
+    h1 span { position: relative }
+    h1 svg { position: absolute; width: 102%; height: .22em; left: -1%; bottom: -.08em }
+    p { color: var(--text); font-size: 1.0625rem; text-wrap: pretty }
+    p + p { margin-top: .6em }
+    .lead { font-size: 1.1875rem; line-height: 1.8; color: var(--ink) }
+    section { border-top: 1px solid var(--line); margin-top: 25px; padding-top: 23px }
+    h2 { font-size: 1.5rem; line-height: 1.4; margin-bottom: 11px; gap: 11px }
+    h2 svg { flex: none; width: 1.05em; height: 1.05em; color: #a1591c; transform: rotate(-7deg) }
+    .icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+    .name { white-space: nowrap }
+    #english { margin-top: 32px; padding-top: 27px; border-top: 2px solid #c8bea7 }
+    #english h2 { color: var(--green); font-size: 1.625rem; letter-spacing: -.02em }
+    #english p { font: 1rem/1.7 "Segoe UI", "Helvetica Neue", Arial, sans-serif }
+    footer { border-top: 1px solid var(--line); background: #f4f1e6 }
+    .end { min-height: 78px; color: #625843; font-size: .9375rem; flex-wrap: wrap; padding-block: 15px }
+    .end b { font-size: 1.125rem; color: var(--ink) }
+    .end time { margin-right: auto; margin-left: 12px }
+    @media (max-width: 68rem) {
+      .bar { min-height: 68px }
+      nav { display: none }
+      .brand { font-size: 1.4rem }
+      .portrait { width: 42px }
+    }
+    @media (max-width: 40rem) {
+      .wrap, main { width: 90% }
+      .bar { min-height: 64px; gap: 6px }
+      .brand { font-size: 1.25rem; gap: 8px }
+      .portrait { width: 37px }
+      .youtube { padding: 7px 12px; font-size: .875rem; gap: 6px }
+      .youtube svg:last-child { display: none }
+      main { padding-block: 22px 32px }
+      .meta { font-size: .875rem }
+      .byline { gap: 8px }
+      .byline span { font-size: .75rem }
+      .byline::before { width: 24px }
+      h1 { margin: 2px 0 15px }
+      h2 { font-size: 1.3125rem; gap: 8px; margin-bottom: 9px }
+      .lead { font-size: 1.0625rem }
+      p { font-size: 1rem }
+      section { margin-top: 20px; padding-top: 20px }
+      .end { font-size: .875rem }
+      .end b { display: none }
+      .end time { margin-left: 0 }
+    }
+    @media (max-width: 22rem) {
+      .byline span, .byline::before { display: none }
+      .youtube { padding-inline: 8px }
+    }
+    @media print {
+      body, :root { background: white }
+      .mast, .jump, footer a, .skip { display: none }
+      main { width: 100%; padding: 0 }
+      h1, h2 { break-after: avoid }
+      p { orphans: 3; widows: 3 }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳至內容</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="./"><span class="portrait" aria-hidden="true">N</span><b>Nim 實驗室</b></a>
+      <nav aria-label="主要導覽">
+        <a href="./">首頁</a><a href="./videos/">影片庫</a><a href="./labs/">隨片實驗</a>
+        <a href="./prompts/">提示詞庫</a><a href="./resources/">資源下載</a><a href="./about/">關於 Nim</a>
+      </nav>
+      <a class="youtube" href="https://www.youtube.com/@thenimlab-h5k">
+        <svg viewBox="0 0 28 20" width="21" height="16" aria-hidden="true"><rect rx="5.5" width="28" height="20" fill="#ce372a"/><path d="M11 5L19.5 10 11 15Z" fill="white"/></svg>YouTube
+        <svg class="icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+      </a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="meta">
+      <div class="byline"><span>NIM LAB</span><b>nim-uploader</b></div>
+      <a class="jump" lang="en" href="#english">English <svg class="icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+    </div>
+    <h1><span>隱私權政策<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12Q97 -1 293 6Q302 8 293 9Q128 5 5 15Z" fill="#dfa14c"/><path d="M39 13Q182 6 278 12" fill="none" stroke="#c58229" stroke-width="2" stroke-linecap="round"/></svg></span></h1>
+    <p class="lead"><span class="name">nim-uploader</span> 只供 Nim 將自己的影片上載到「Nim 實驗室」YouTube 頻道。瀏覽本站毋須登入 Google 或授權。</p>
+
+    <section>
+      <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>上載時用到甚麼資料？</h2>
+      <p>工具使用 <span lang="en">YouTube API Services</span>。經 Nim 授權後，工具會讀取頻道名稱和 ID、播放清單、影片設定、處理進度及字幕資料，核對頻道和上載結果。</p>
+      <p>Nim 可一併上載標題、簡介、標籤、封面和字幕，將影片加入指定播放清單。影片預設為私人，可選擇即時或定時公開。</p>
+      <p>Google 的授權範圍也包括管理留言、評分及刪除影片。工具不會使用這些功能。</p>
+    </section>
+
+    <section>
+      <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14.5v2"/></svg>資料會傳到哪裏？</h2>
+      <p>工具透過加密連線（HTTPS）把所需資料傳給 Google 和 YouTube。除了 Nim 選擇公開的內容，工具不會與其他人或機構分享資料，也不會出售資料或用作廣告。</p>
+      <p>授權檔和上載紀錄保存在頻道主 Nim 自己的電腦。紀錄包括頻道及影片 ID、進度和公開設定。工具也會暫存續傳網址，收到影片 ID 後會嘗試刪除該網址。</p>
+    </section>
+
+    <section>
+      <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6m4-6v6"/></svg>怎樣撤銷授權和刪除資料？</h2>
+      <p>Nim 可到 <a href="https://myaccount.google.com/permissions">Google 帳戶權限頁</a>，選取 <span class="name">nim-uploader</span> 並移除存取權。撤銷授權不會清除本機檔案。授權檔和進度檔沒有自動刪除期限，停用後可連同剩餘的續傳檔手動刪除。</p>
+      <p>以上操作不會刪除已上載的影片。要刪除影片，可另到 YouTube Studio 處理。</p>
+    </section>
+
+    <section>
+      <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z"/></svg>瀏覽本站及聯絡 Nim</h2>
+      <p>首頁及本頁使用站內圖片和字型，沒有加入統計追蹤工具或收集個人資料的表單。網站由 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a> 託管，GitHub 會為保安需要記錄訪客的 IP 位址。</p>
+      <p>使用 <span class="name">nim-uploader</span> 即表示同意遵守 <a href="https://www.youtube.com/t/terms">YouTube 服務條款</a>。另見 <a href="https://policies.google.com/privacy">Google 隱私權政策</a>。</p>
+      <p>如有私隱查詢、投訴或刪除資料的要求，可透過 <a href="https://www.instagram.com/thenimlab/">Instagram @thenimlab</a> 聯絡 Nim，或在 <a href="https://github.com/thenimlab/thenimlab.github.io/issues">GitHub Issues</a> 提問。請勿公開個人資料。</p>
+    </section>
+
+    <section id="english" lang="en" tabindex="-1" aria-labelledby="english-title">
+      <h2 id="english-title">Privacy policy</h2>
+      <p>Only Nim uses <span class="name">nim-uploader</span>. It uses YouTube API Services to check Nim’s channel, playlists, video settings, processing status and captions. It uploads Nim’s videos, metadata, thumbnails and captions, adds videos to playlists and publishes only at Nim’s request.</p>
+      <p>The tool sends data to Google and YouTube over HTTPS. It does not sell data, use it for ads or share it with others beyond what Nim publishes.</p>
+      <p>Nim can <a href="https://security.google.com/settings/security/permissions">revoke access in Google Account settings</a>. Authorization files, upload records and any remaining upload links must be removed separately from Nim’s computer. Neither step deletes videos on YouTube.</p>
+      <p>Site visitors do not need to sign in. GitHub Pages logs IP addresses for security.</p>
+      <p>Using the tool means agreeing to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. For questions, complaints or deletion requests, contact Nim on <a href="https://www.instagram.com/thenimlab/">Instagram</a> or <a href="https://github.com/thenimlab/thenimlab.github.io/issues">GitHub Issues</a>. Keep personal details private.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap end">
+      <b><a href="./">Nim 實驗室</a></b>
+      <time datetime="2026-12-31">最後更新 2026.12.31</time>
+      <a class="jump" href="#top">返回頁首 <svg class="icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
