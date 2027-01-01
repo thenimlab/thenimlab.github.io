@@ -1,5 +1,13 @@
 window.NIM_EPISODES = [
   {
+    "id": "e2uhaZJRm6s",
+    "title": "充滿就會停，為什麼還要設充電上限？",
+    "date": "2027-01-01",
+    "topic": "生活科技",
+    "summary": "手機充整晚，要半夜拔線嗎？快充頭該換掉嗎？用別人的實驗比較快充和慢充，再按機型查手機與筆電的充電上限。",
+    "image": "assets/episodes/charge-limit.jpg"
+  },
+  {
     "id": "KkhUPOReVR0",
     "title": "ChatGPT、Gemini 查資料都拿滿分，還要互相檢查嗎？｜合約和聚餐實測",
     "date": "2026-12-31",

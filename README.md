@@ -2,7 +2,13 @@
 
 [官方網站](https://thenimlab.github.io/)　·　[影片庫](https://thenimlab.github.io/videos/)　·　[隨片資源](https://thenimlab.github.io/resources/)　·　[關於 Nim](https://thenimlab.github.io/about/)
 
-這裡收錄 Nim 實驗室的隨片教材。[29 部影片](https://thenimlab.github.io/videos/)按主題整理，可在[隨片資源](https://thenimlab.github.io/resources/)找到 16 段提示詞。想跟着影片做一次，可以直接在官網試做，或下載練習表，用自己的試算表核對答案。
+這裡收錄 Nim 實驗室的隨片教材。[30 部影片](https://thenimlab.github.io/videos/)按主題整理，可在[隨片資源](https://thenimlab.github.io/resources/)找到充電設定表和 16 段提示詞。想跟着影片做一次，可以直接在官網試做，或下載練習表，用自己的試算表核對答案。
+
+## 充滿就會停，為什麼還要設充電上限？
+
+[本集專頁](https://thenimlab.github.io/videos/e2uhaZJRm6s/)　·　[充電設定表](https://thenimlab.github.io/videos/e2uhaZJRm6s/#settings)　·　[資料來源](https://thenimlab.github.io/videos/e2uhaZJRm6s/#sources)
+
+下班約了朋友吃飯，我會把手機充滿再出門。天天插電的筆電，我卻會先設上限。為什麼？
 
 ## ChatGPT、Gemini｜兩份聚餐名單都漏了誰？
 
