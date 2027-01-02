@@ -1,5 +1,7 @@
 # 更新紀錄
 
+- 2027-01-02 · 加入 [買 USB-C 線，充電、傳檔、接螢幕各看哪個標示？](https://thenimlab.github.io/videos/mkqM4l5cP_4/)、八個正片章節、三支短片、挑線表、機型對照、試線秒數紀錄和五種 USB 插頭辨認圖。影片庫共 31 部正片，隨片資源共 6 集。
+
 - 2027-01-01 · 加入「生活科技」主題、[充電上限圖文版](https://thenimlab.github.io/videos/e2uhaZJRm6s/)、六個章節、三條短片和[裝置設定表](https://thenimlab.github.io/videos/e2uhaZJRm6s/#settings)。影片庫共 30 部正片，隨片資源共 5 集。
 
 - 2027 年 1 月 1 日 · 將 [GPT-6.3 Astra](https://thenimlab.github.io/videos/oUSKWAYbEf4/) 專頁的播放圖示移至封面右下角，避免遮住文字。

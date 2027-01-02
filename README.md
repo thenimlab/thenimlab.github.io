@@ -2,7 +2,11 @@
 
 [官方網站](https://thenimlab.github.io/)　·　[影片庫](https://thenimlab.github.io/videos/)　·　[隨片資源](https://thenimlab.github.io/resources/)　·　[關於 Nim](https://thenimlab.github.io/about/)
 
-這裡收錄 Nim 實驗室的隨片教材。[30 部影片](https://thenimlab.github.io/videos/)按主題整理，可在[隨片資源](https://thenimlab.github.io/resources/)找到充電設定表和 16 段提示詞。想跟着影片做一次，可以直接在官網試做，或下載練習表，用自己的試算表核對答案。
+這裡收錄 Nim 實驗室的隨片教材。[31 部影片](https://thenimlab.github.io/videos/)按主題整理，可在[隨片資源](https://thenimlab.github.io/resources/)找到 USB 選線表、充電設定表和 16 段提示詞。想跟着影片做一次，可以直接在官網試做，或下載練習表，用自己的試算表核對答案。
+
+## 買 USB-C 線，充電、傳檔、接螢幕各看哪個標示？
+
+[按用途挑線](https://thenimlab.github.io/videos/mkqM4l5cP_4/#choose)　·　[按機型查](https://thenimlab.github.io/videos/mkqM4l5cP_4/#models)　·　[在家比兩條線](https://thenimlab.github.io/videos/mkqM4l5cP_4/#stopwatch)
 
 ## 充滿就會停，為什麼還要設充電上限？
 

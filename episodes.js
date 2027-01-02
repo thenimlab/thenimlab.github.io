@@ -1,5 +1,31 @@
 window.NIM_EPISODES = [
   {
+    "id": "mkqM4l5cP_4",
+    "title": "買 USB-C 線，充電、傳檔、接螢幕各看哪個標示？",
+    "date": "2027-01-02",
+    "duration": "9:14",
+    "topic": "生活科技",
+    "summary": "用一張表挑手機、筆電、車上導航、傳影片和接螢幕的線。按型號查 iPhone 和 Galaxy 的上限，再用手上的兩條線做對照。",
+    "image": "assets/episodes/usb.jpg",
+    "shorts": [
+      {
+        "id": "3j05bF3CwUs",
+        "title": "用筆電的 240W 線充手機，會把手機充壞嗎？",
+        "image": "assets/usb/short-1.webp"
+      },
+      {
+        "id": "XW585VPDmIA",
+        "title": "iPhone 16 傳影片，普通版和 Pro 都值得換快線嗎？",
+        "image": "assets/usb/short-2.webp"
+      },
+      {
+        "id": "CG0ONQW2aXE",
+        "title": "手機用 USB-C 接螢幕一片黑，先查哪三個地方？",
+        "image": "assets/usb/short-3.webp"
+      }
+    ]
+  },
+  {
     "id": "e2uhaZJRm6s",
     "title": "充滿就會停，為什麼還要設充電上限？",
     "date": "2027-01-01",
